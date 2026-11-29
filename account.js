@@ -38,6 +38,17 @@ function errText(e){
   return 'حدث خطأ: ' + m;
 }
 const say = (t, ok) => { msg = t; msgOk = !!ok; render() };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dirty = () => LS.get('tq-dirty') === '1';
+// تنزيل ملف JSON
+function download(name, obj){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' }));
+  a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1000);
+}
+const pickFile = () => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = () => res(i.files[0] || null); i.click() });
+const readJSON = async f => { try { return JSON.parse(await f.text()) } catch (e) { return null } };
+const today = () => new Date().toISOString().slice(0, 10);
 
 /* ---------- الواجهة ---------- */
 const pw = (id, ac, label) => `<div><label class="f" for="${id}">${label}</label><input type="password" id="${id}" name="${id}" autocomplete="${ac}" dir="ltr" minlength="8" class="inp"></div>`;
@@ -89,7 +100,10 @@ function render(){
    <div class="panel"><h2>خططي</h2>
      <p style="margin:0">خطة الحفظ: <b>${line('hifz')}</b><br>خطة المراجعة: <b>${line('review')}</b></p>
      <p class="note">${esc(syncTxt)}</p>
-     <div class="row"><a class="btn pri" href="#plan" data-goplan="hifz" style="text-decoration:none;display:inline-flex;align-items:center">خطة الحفظ</a><a class="btn" href="#plan" data-goplan="review" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center">خطة المراجعة</a><button class="btn ghost" type="button" data-async>مزامنة الآن</button></div></div>
+     <div class="row"><a class="btn pri" href="#plan" data-goplan="hifz" style="text-decoration:none;display:inline-flex;align-items:center">خطة الحفظ</a><a class="btn" href="#plan" data-goplan="review" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center">خطة المراجعة</a><button class="btn ghost" type="button" data-async>مزامنة الآن</button></div>
+     <details class="bkp"><summary>نسخة احتياطية من بياناتي</summary>
+      <p class="note">بياناتك محفوظة في حسابك وتظهر على أي جهاز تدخل منه. وللاطمئنان تستطيع تنزيل نسخة منها على جهازك، واستعادتها متى شئت دون أن يُمسح شيء من بياناتك الحالية.</p>
+      <div class="row"><button class="btn" type="button" data-mybk>تنزيل نسخة</button><button class="btn ghost" type="button" data-myrestore>استعادة من نسخة</button></div></details></div>
    ${resultsHTML()}
    ${role ? `<div class="panel"><h2>صلاحيات ${roleTxt}</h2><p style="margin-top:0">لديك صلاحية ${role === 'admin' ? 'إدارة الموقع كاملاً: بنوك الأسئلة، وقبول العضويات ومتابعة الأعضاء، وإضافة المشرفين.' : 'إدارة بنوك الأسئلة، وقبول العضويات، ومتابعة خطط الأعضاء.'}</p><a class="btn pri" href="#admin" style="text-decoration:none;display:inline-flex;align-items:center">صفحة الإدارة</a></div>` : ''}
    <form class="panel aform" data-a="profile"><h2>الاسم</h2><div><label class="f" for="aName">الاسم الظاهر</label><input type="text" id="aName" name="aName" maxlength="60" value="${esc(profile ? profile.name : '')}" class="inp"></div><button class="btn" type="submit">حفظ الاسم</button></form>
@@ -120,6 +134,38 @@ function resultsHTML(){
   return `<div class="panel"><h2>نتائج اختباراتي</h2>
    ${list.length ? `<div class="psum" style="margin:0 0 12px"><div><b>${list.length}</b>اختباراً</div><div><b>${avg}%</b>متوسط الإجابات الصحيحة</div><div><b>${best('t') || '–'}</b>أفضل نقاط التفسير</div><div><b>${best('h') || '–'}</b>أفضل نقاط الحفظ</div></div>` : ''}
    ${resTable(list, resAll, true)}</div>`;
+}
+async function myBackup(){
+  const s = T.session; if (!s) return;
+  if (navigator.onLine && approved()) await syncWait();
+  let res = results || jget('tq-res-cache', []);
+  if (navigator.onLine) { const { data, error } = await sb.from('quiz_results').select('id,kind,scope,correct,total,points,taken_at').eq('user_id', s.user.id).order('taken_at', { ascending: false }).limit(5000); if (!error) res = data || [] }
+  const pend = jget('tq-res-pending', []).filter(r => r.user_id === s.user.id);
+  download('tafseer-' + (profile && profile.name ? profile.name.replace(/[^\p{L}\p{N}]+/gu, '-') + '-' : '') + today() + '.json',
+    { app: 'tafseer', kind: 'member', v: 1, at: new Date().toISOString(), email: s.user.email, name: profile ? profile.name : '', plans: P() ? P().getStore() : {}, results: res, pending: pend });
+  say('نُزّلت النسخة. احفظ الملف في مكان آمن.', true);
+}
+async function myRestore(){
+  const s = T.session; if (!s) return;
+  const f = await pickFile(); if (!f) return;
+  const d = await readJSON(f);
+  if (!d || d.app !== 'tafseer' || d.kind !== 'member') { say('هذا الملف ليس نسخة احتياطية لبيانات عضو من هذا الموقع.'); return }
+  if (d.email && d.email.toLowerCase() !== (s.user.email || '').toLowerCase() && !confirm('هذه النسخة لحساب آخر (' + d.email + '). هل تريد إضافة بياناتها إلى حسابك الحالي؟')) return;
+  if (P() && d.plans && typeof d.plans === 'object') { P().setStore(P().merge(P().getStore(), d.plans)); LS.set('tq-dirty', '1') }
+  // النتائج: تُضاف المفقودة فقط
+  const rows = [...(d.results || []), ...(d.pending || [])].filter(r => r && ['t', 'h'].includes(r.kind))
+    .map(r => ({ ...(r.id ? { id: r.id } : {}), user_id: s.user.id, kind: r.kind, scope: String(r.scope || '').slice(0, 120), correct: +r.correct, total: +r.total, points: +r.points, taken_at: r.taken_at }));
+  let added = 0;
+  if (rows.length) {
+    // على الخادم: المكرر يُتجاهل تلقائياً بمعرّفه. على الجهاز: نتجنب تكرار ما هو معروف
+    const have = new Set((jget('tq-res-cache', []) || []).map(r => r.id));
+    const online = navigator.onLine && approved(), fresh = online ? rows : rows.filter(r => !r.id || !have.has(r.id));
+    if (online) {
+      for (let i = 0; i < fresh.length; i += 200) { const { error } = await sb.from('quiz_results').upsert(fresh.slice(i, i + 200), { onConflict: 'id', ignoreDuplicates: true }); if (!error) added += Math.min(200, fresh.length - i) }
+    } else { const q = jget('tq-res-pending', []); fresh.forEach(r => q.push(r)); LS.set('tq-res-pending', JSON.stringify(q)); added = fresh.length }
+  }
+  await syncWait(); await loadResults();
+  say('استُعيدت النسخة: دُمجت الخطط مع الحالية، وأُضيفت النتائج المفقودة. لم يُحذف شيء.', true);
 }
 async function loadResults(){
   const s = T.session; if (!sb || !s) { results = null; return }
@@ -185,7 +231,9 @@ async function act(kind, f){
   busy = false; render();
 }
 async function signOut(){
-  try { await syncNow() } catch (e) {}
+  let ok = false;
+  try { ok = await syncWait(); await flushResults() } catch (e) {}
+  if (!ok && dirty() && approved() && !confirm('لم تُرفع آخر تعديلات خطتك إلى حسابك بعد (تحقق من الاتصال).\nلن تضيع: ستبقى محفوظة على هذا الجهاز وتُرفع تلقائياً عند دخولك القادم منه.\n\nهل تخرج الآن؟')) return;
   await sb.auth.signOut();
 }
 
@@ -206,11 +254,19 @@ async function syncNow(){
     if (canon(merged) !== canon(P().getStore())) P().setStore(merged);
     const ups = Object.keys(merged).filter(k => canon(merged[k]) !== canon(remote[k])).map(k => ({ user_id: uid, type: k, data: merged[k], updated_at: new Date().toISOString() }));
     if (ups.length) { const { error: e2 } = await sb.from('plans').upsert(ups); if (e2) throw e2 }
-    sync = { state: 'ok', at: Date.now() }; LS.set('tq-sync-at', String(sync.at));
+    sync = { state: 'ok', at: Date.now() }; LS.set('tq-sync-at', String(sync.at)); if (!again) LS.set('tq-dirty', '');
   } catch (e) { sync.state = 'err' }
   finally { syncing = false; render(); if (again) { again = false; syncNow() } }
 }
 const syncSoon = () => { clearTimeout(timer); timer = setTimeout(syncNow, 1200) };
+// مزامنة كاملة مع انتظار انتهائها
+async function syncWait(){
+  clearTimeout(timer);
+  for (let i = 0; i < 100 && syncing; i++) await sleep(100);
+  await syncNow();
+  for (let i = 0; i < 100 && syncing; i++) await sleep(100);
+  return sync.state === 'ok' && !dirty();
+}
 
 async function loadProfile(){
   const s = T.session; if (!s) { profile = null; return }
@@ -242,6 +298,37 @@ async function setStatus(id, st, btn){
   const m = members && members.find(x => x.id === id); if (m) m.status = st;
   renderMembers(); badge();
 }
+// جلب كل الصفوف مهما كثرت (Supabase يعيد 1000 صف في الطلب الواحد)
+async function fetchAll(table, cols){
+  const out = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb.from(table).select(cols).range(from, from + 999);
+    if (error) throw error; out.push(...(data || [])); if (!data || data.length < 1000) return out;
+  }
+}
+async function allBackup(btn){
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'جارٍ التجهيز…';
+  try {
+    let profiles; try { profiles = await fetchAll('profiles', 'id,name,email,status,created_at') } catch (e) { profiles = await fetchAll('profiles', 'id,name,email,created_at') }
+    const [plans, quiz_results, staff] = await Promise.all([fetchAll('plans', 'user_id,type,data,updated_at'), fetchAll('quiz_results', 'id,user_id,kind,scope,correct,total,points,taken_at'), fetchAll('staff', 'email,role').catch(() => [])]);
+    download('tafseer-members-backup-' + today() + '.json', { app: 'tafseer', kind: 'members', v: 1, at: new Date().toISOString(), profiles, plans, quiz_results, staff });
+    LS.set('tq-allbk-at', String(Date.now())); renderMembers();
+    alert('نُزّلت نسخة الأعضاء: ' + profiles.length + ' عضواً، ' + plans.length + ' خطة، ' + quiz_results.length + ' نتيجة.\nالملف فيه بريد الأعضاء، فاحفظه في مكان خاص ولا تنشره.');
+  } catch (e) { alert('تعذّر تجهيز النسخة: ' + (e.message || e)) }
+  btn.disabled = false; btn.textContent = old;
+}
+async function allRestore(btn){
+  const f = await pickFile(); if (!f) return;
+  const d = await readJSON(f);
+  if (!d || d.app !== 'tafseer' || d.kind !== 'members') { alert('هذا الملف ليس نسخة احتياطية للأعضاء من هذا الموقع.'); return }
+  if (!confirm('استعادة نسخة ' + String(d.at || '').slice(0, 10) + ' (' + (d.profiles || []).length + ' عضواً)؟\nلن يُحذف شيء ولن يُكتب فوق بيانات أحدث: تُضاف الخطط والنتائج المفقودة فقط.')) return;
+  btn.disabled = true;
+  const { data, error } = await sb.rpc('admin_restore', { payload: { profiles: d.profiles || [], plans: d.plans || [], quiz_results: d.quiz_results || [], staff: d.staff || [] } });
+  btn.disabled = false;
+  if (error) { alert('تعذّرت الاستعادة: ' + (error.message || '') + '\nتأكد من تشغيل ملف migrate-6.sql في Supabase، وأن حسابك مدير.'); return }
+  alert('تمت الاستعادة:\n• خطط استُعيدت: ' + data.plans + '\n• نتائج أُضيفت: ' + data.results + '\n• ملفات أعضاء أُعيدت: ' + data.profiles + (data.skipped_members ? '\n• أعضاء حُذفت حساباتهم فلم تُستعد بياناتهم: ' + data.skipped_members : ''));
+  loadMembers();
+}
 async function loadMembers(){
   const el = $('#membersPanel'); if (!el) return;
   if (!T.role || !sb) { el.hidden = true; return }
@@ -261,8 +348,13 @@ function renderMembers(){
      <div class="row"><button class="btn pri" type="button" data-mset="approved" data-id="${esc(m.id)}">قبول</button><button class="btn danger" type="button" data-mset="rejected" data-id="${esc(m.id)}">رفض</button></div></li>`).join('')}</ul>` : '<p class="note" style="margin:0">لا توجد طلبات جديدة.</p>'}</div>`;
   const stCell = m => m.status && m.status !== 'approved' ? `<br><span class="st ${esc(m.status)}">${STATUS[m.status] || ''}</span> ${m.status === 'rejected' ? `<button class="linkbtn" type="button" data-mset="approved" data-id="${esc(m.id)}">قبول</button>` : ''}` : m.status === 'approved' && !(T.session && m.id === T.session.user.id) ? ` <button class="linkbtn" type="button" data-mset="rejected" data-id="${esc(m.id)}" data-confirm="1" title="إيقاف العضوية">إيقاف</button>` : '';
   const cell = (pl) => { const sm = P().summary(pl); if (!sm) return '<span class="note">—</span>'; return `<b>${sm.pct}%</b> <span class="note">(${sm.done}/${sm.total}${sm.avg == null ? '' : '، تقييم ' + sm.avg.toFixed(1)})</span>${sm.today ? `<br><span class="note">اليوم: ${sm.todayDone ? '✓ منجز' : 'لم يُنجز بعد'}</span>` : ''}` };
+  const bkAt = +LS.get('tq-allbk-at') || 0, bkDays = bkAt ? Math.floor((Date.now() - bkAt) / 864e5) : null;
+  const bk = `<div class="reqs"><h3>النسخة الاحتياطية للأعضاء</h3>
+     <p class="note" style="margin:0 0 8px">${bkDays == null ? '<b style="color:var(--bad)">لم تُنزَّل نسخة من هذا الجهاز بعد.</b>' : bkDays >= 7 ? `<b style="color:var(--bad)">آخر نسخة قبل ${bkDays} يوماً.</b>` : `آخر نسخة ${bkDays ? 'قبل ' + bkDays + ' يوم' : 'اليوم'}.`} يُنصح بتنزيل نسخة كل أسبوع: فيها أسماء الأعضاء وبريدهم وحالة عضويتهم وخططهم ونتائجهم.</p>
+     <div class="row"><button class="btn pri" type="button" data-allbk>تنزيل نسخة الأعضاء</button>${T.role === 'admin' ? '<button class="btn ghost" type="button" data-allrestore>استعادة من نسخة</button>' : ''}</div></div>`;
   el.innerHTML = `<h2>الأعضاء ومتابعة الخطط <span class="note">(${members.length})</span></h2>
    ${reqs}
+   ${bk}
    <div class="row" style="margin-bottom:10px"><input type="text" data-mfilter placeholder="ابحث بالاسم أو البريد" value="${esc(mFilter)}" style="max-width:320px"><button class="btn" type="button" data-mreload>تحديث</button></div>
    ${list.length ? `<div class="ptable-wrap"><table class="bk"><thead><tr><th>العضو</th><th>خطة الحفظ</th><th>خطة المراجعة</th><th>آخر مزامنة</th><th></th></tr></thead><tbody>${list.map(m => `
     <tr><td>${esc(m.name || 'بدون اسم')}<br><span class="note" dir="ltr">${esc(m.email || '')}</span>${stCell(m)}</td><td>${cell(m.plans.hifz)}</td><td>${cell(m.plans.review)}</td><td class="note">${m.plans._at ? new Date(m.plans._at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn') : '—'}</td>
@@ -278,6 +370,10 @@ document.addEventListener('click', e => {
   const m = t.closest('[data-amode]'); if (m) { mode = m.dataset.amode; msg = ''; render(); return }
   if (t.closest('[data-asignout]')) { signOut(); return }
   if (t.closest('[data-async]')) { syncNow(); flushResults(); loadResults(); return }
+  if (t.closest('[data-mybk]')) { myBackup(); return }
+  if (t.closest('[data-myrestore]')) { myRestore(); return }
+  if (t.closest('[data-allbk]')) { allBackup(t.closest('[data-allbk]')); return }
+  if (t.closest('[data-allrestore]')) { allRestore(t.closest('[data-allrestore]')); return }
   if (t.closest('[data-resall]')) { resAll = true; render(); return }
   if (t.closest('[data-mreload]')) { loadMembers(); return }
   if (t.closest('[data-acheck]')) { loadProfile(); return }
@@ -291,6 +387,11 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => { if (e.target.matches('[data-mfilter]')) { mFilter = e.target.value; const pos = e.target.selectionStart; renderMembers(); const i = $('[data-mfilter]'); if (i) { i.focus(); i.setSelectionRange(pos, pos) } } });
 
+function stash(uid){
+  if (!P()) return; const cur = P().getStore(); if (!cur || !Object.keys(cur).length) return;
+  const old = jget('tq-stash-' + uid, null);
+  LS.set('tq-stash-' + uid, JSON.stringify(old ? P().merge(old, cur) : cur));
+}
 function onAuth(ev){
   const s = T.session;
   ready = true;
@@ -305,20 +406,25 @@ function onAuth(ev){
   if (s) {
     const uid = s.user.id, owner = LS.get('tq-plans-owner');
     // خطط حساب آخر على هذا الجهاز لا تُدمج في حسابك؛ أما خطط الزائر فتُضاف إلى حسابك عند أول دخول
-    if (owner && owner !== uid && P()) P().setStore({});
+    if (owner && owner !== uid && P()) { stash(owner); P().setStore({}) }
     LS.set('tq-plans-owner', uid);
+    // تعديلات لم تُرفع من دخول سابق لهذا الحساب على هذا الجهاز
+    const st = jget('tq-stash-' + uid, null);
+    if (st && P()) { P().setStore(P().merge(P().getStore(), st)); localStorage.removeItem('tq-stash-' + uid); LS.set('tq-dirty', '1') }
     if (mode !== 'recovery') mode = 'login';
     loadProfile().then(() => { syncNow(); flushResults() }); loadResults();
   } else if (ev === 'SIGNED_OUT') {
     // العضو المنتظر لم تُرفع خطته بعد، فنُبقيها على الجهاز حتى يعود ويُقبل
-    if (!waiting()) { if (P()) P().setStore({}); LS.set('tq-plans-owner', '') } profile = null; results = null; resAll = false; LS.set('tq-res-cache', '[]'); sync = { state: '', at: 0 }; LS.set('tq-sync-at', '');
+    // ما لم يُرفع بعد يُحفظ جانباً لصاحبه ويُرفع عند دخوله القادم من هذا الجهاز
+    const owner = LS.get('tq-plans-owner'); if (owner && (dirty() || waiting())) stash(owner);
+    if (P()) P().setStore({}); LS.set('tq-plans-owner', ''); LS.set('tq-dirty', ''); profile = null; results = null; resAll = false; LS.set('tq-res-cache', '[]'); sync = { state: '', at: 0 }; LS.set('tq-sync-at', '');
     if (mode === 'recovery') mode = 'login';
   }
   render(); badge();
   if (location.hash === '#admin') loadMembers();
 }
 document.addEventListener('tq:auth', e => onAuth(e.detail.ev));
-document.addEventListener('tq:plans-changed', () => { if (T.session) syncSoon() });
+document.addEventListener('tq:plans-changed', () => { if (T.session) { LS.set('tq-dirty', '1'); syncSoon() } });
 document.addEventListener('tq:view', e => { badge(); if (e.detail === 'account') { if (T.session) { loadProfile(); loadResults() } render() } if (e.detail === 'admin') loadMembers() });
 window.addEventListener('online', () => { if (T.session) { syncNow(); flushResults() } render() });
 // العضو المنتظر: نتحقق من الموافقة عند العودة للموقع
