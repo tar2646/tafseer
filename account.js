@@ -100,7 +100,7 @@ function render(){
    <div class="panel"><h2>خططي</h2>
      <p style="margin:0">خطة الحفظ: <b>${line('hifz')}</b><br>خطة المراجعة: <b>${line('review')}</b></p>
      <p class="note">${esc(syncTxt)}</p>
-     <div class="row"><a class="btn pri" href="#plan" data-goplan="hifz" style="text-decoration:none;display:inline-flex;align-items:center">خطة الحفظ</a><a class="btn" href="#plan" data-goplan="review" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center">خطة المراجعة</a><button class="btn ghost" type="button" data-async>مزامنة الآن</button></div>
+     <div class="row"><a class="btn pri" href="#plan" data-goplan="hifz" style="text-decoration:none;display:inline-flex;align-items:center">خطة الحفظ</a><a class="btn" href="#plan" data-goplan="review" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center">خطة المراجعة</a><button class="btn ghost" type="button" data-async>مزامنة الآن</button>${P() && (P().live(P().getStore().hifz) || P().live(P().getStore().review)) ? '<button class="btn ghost" type="button" data-myprint>طباعة / PDF</button>' : ''}</div>
      <details class="bkp"><summary>نسخة احتياطية من بياناتي</summary>
       <p class="note">بياناتك محفوظة في حسابك وتظهر على أي جهاز تدخل منه. وللاطمئنان تستطيع تنزيل نسخة منها على جهازك، واستعادتها متى شئت دون أن يُمسح شيء من بياناتك الحالية.</p>
       <div class="row"><button class="btn" type="button" data-mybk>تنزيل نسخة</button><button class="btn ghost" type="button" data-myrestore>استعادة من نسخة</button></div></details></div>
@@ -282,7 +282,24 @@ async function loadProfile(){
 }
 
 /* ---------- متابعة الأعضاء (للمدير والمشرف) ---------- */
-let members = null, mFilter = '', mOpen = null, mRes = {};
+let members = null, mFilter = '', mOpen = null, mRes = {}, mListOpen = false, mSort = LS.get('tq-msort') || 'new';
+// آخر يوم أنجز فيه العضو ورداً، وعدد الأيام منذ ذلك (للخطط القائمة فقط)
+const dayMs = 864e5, isoD = d => d.toISOString().slice(0, 10);
+function activity(m){
+  const T = isoD(new Date()); let last = '', has = false, started = '';
+  ['hifz', 'review'].forEach(k => { const p = P().live(m.plans[k]); if (!p) return; has = true;
+    if (!started || p.cfg.start < started) started = p.cfg.start;
+    Object.entries(p.log || {}).forEach(([d, e]) => { if (e && e.done && d > last && d <= T) last = d }) });
+  if (!has) return { has: false, idle: -1 };
+  const ref = last || started; const idle = ref && ref <= T ? Math.floor((Date.parse(T) - Date.parse(ref)) / dayMs) : 0;
+  return { has, last, idle };
+}
+const pctOf = m => { const a = P().summary(m.plans.hifz), b = P().summary(m.plans.review); return Math.max(a ? a.pct : -1, b ? b.pct : -1) };
+const SORTS = { new: ['الأحدث تسجيلاً', (a, b) => String(b.created_at).localeCompare(String(a.created_at))],
+  name: ['الاسم', (a, b) => (a.name || a.email || '').localeCompare(b.name || b.email || '', 'ar')],
+  pct: ['الأعلى إنجازاً', (a, b) => pctOf(b) - pctOf(a)],
+  recent: ['آخر نشاط', (a, b) => (b.plans._at || 0) - (a.plans._at || 0)],
+  idle: ['المتأخرون أولاً', (a, b) => activity(b).idle - activity(a).idle] };
 // عدد طلبات العضوية بجانب «الإدارة»
 async function badge(){
   const a = $('#navAdmin'); if (!a || !sb) return;
@@ -290,6 +307,7 @@ async function badge(){
   if (T.role) { const { count, error } = await sb.from('profiles').select('id', { count: 'exact', head: true }).eq('status', 'pending'); n = error ? 0 : count || 0 }
   let b = a.querySelector('.nbadge'); if (!b) { b = document.createElement('span'); b.className = 'nbadge'; a.append(b) }
   b.textContent = n; b.hidden = !n; b.title = n ? n + ' طلب عضوية بانتظار الموافقة' : '';
+  const q = $('#qnBadge'); if (q) { q.textContent = n; q.hidden = !n }
 }
 async function setStatus(id, st, btn){
   if (btn) btn.disabled = true;
@@ -341,7 +359,9 @@ async function loadMembers(){
 }
 function renderMembers(){
   const el = $('#membersPanel'); if (!el || !members) return;
-  const q = mFilter.trim().toLowerCase(), list = members.filter(m => !q || (m.name || '').toLowerCase().includes(q) || (m.email || '').includes(q));
+  const q = mFilter.trim().toLowerCase(), list = members.filter(m => !q || (m.name || '').toLowerCase().includes(q) || (m.email || '').includes(q)).sort((SORTS[mSort] || SORTS.new)[1]);
+  const late = m => { const a = activity(m); return a.has && a.idle >= 3 ? `<br><span class="late">${a.last ? 'آخر إنجاز قبل ' + a.idle + ' يوماً' : 'لم ينجز أي ورد منذ ' + a.idle + ' يوماً'}</span>` : '' };
+  const nLate = members.filter(m => { const a = activity(m); return a.has && a.idle >= 3 }).length;
   const pend = members.filter(m => m.status === 'pending');
   const ago = d => { const h = Math.round((Date.now() - Date.parse(d)) / 36e5); return h < 1 ? 'قبل أقل من ساعة' : h < 48 ? 'قبل ' + h + ' ساعة' : 'قبل ' + Math.round(h / 24) + ' يوماً' };
   const reqs = `<div class="reqs"><h3>طلبات العضوية ${pend.length ? `<span class="nbadge">${pend.length}</span>` : ''}</h3>${pend.length ? `<ul>${pend.map(m => `<li><div><b>${esc(m.name || 'بدون اسم')}</b><br><span class="note" dir="ltr">${esc(m.email || '')}</span> <span class="note">· ${ago(m.created_at)}</span></div>
@@ -352,15 +372,21 @@ function renderMembers(){
   const bk = `<div class="reqs"><h3>النسخة الاحتياطية للأعضاء</h3>
      <p class="note" style="margin:0 0 8px">${bkDays == null ? '<b style="color:var(--bad)">لم تُنزَّل نسخة من هذا الجهاز بعد.</b>' : bkDays >= 7 ? `<b style="color:var(--bad)">آخر نسخة قبل ${bkDays} يوماً.</b>` : `آخر نسخة ${bkDays ? 'قبل ' + bkDays + ' يوم' : 'اليوم'}.`} يُنصح بتنزيل نسخة كل أسبوع: فيها أسماء الأعضاء وبريدهم وحالة عضويتهم وخططهم ونتائجهم.</p>
      <div class="row"><button class="btn pri" type="button" data-allbk>تنزيل نسخة الأعضاء</button>${T.role === 'admin' ? '<button class="btn ghost" type="button" data-allrestore>استعادة من نسخة</button>' : ''}</div></div>`;
+  const nA = members.filter(m => !m.status || m.status === 'approved').length, nR = members.filter(m => m.status === 'rejected').length;
+  const prn = m => ['hifz', 'review'].filter(k => P().live(m.plans[k])).map(k => `<button class="btn" type="button" data-mprint="${esc(m.id)}" data-t="${k}">طباعة ${k === 'hifz' ? 'خطة الحفظ' : 'خطة المراجعة'}</button>`).join('');
   el.innerHTML = `<h2>الأعضاء ومتابعة الخطط <span class="note">(${members.length})</span></h2>
-   ${reqs}
-   ${bk}
-   <div class="row" style="margin-bottom:10px"><input type="text" data-mfilter placeholder="ابحث بالاسم أو البريد" value="${esc(mFilter)}" style="max-width:320px"><button class="btn" type="button" data-mreload>تحديث</button></div>
+   ${reqs.replace('class="reqs"', pend.length ? 'class="reqs hot"' : 'class="reqs"')}
+   <details class="fold" data-mfold ${mListOpen || mFilter ? 'open' : ''}><summary>قائمة الأعضاء <span class="note">(${members.length} — مقبول ${nA}${pend.length ? '، منتظر ' + pend.length : ''}${nR ? '، مرفوض ' + nR : ''})</span></summary>
+   <div class="row" style="margin-bottom:10px"><input type="text" data-mfilter placeholder="ابحث بالاسم أو البريد" value="${esc(mFilter)}" style="max-width:320px">
+    <label class="msort"><span class="note">الترتيب</span><select data-msort>${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}" ${k === mSort ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <button class="btn" type="button" data-mreload>تحديث</button><button class="btn" type="button" data-mprintall>طباعة خطط كل الأعضاء</button></div>
+   ${nLate ? `<p class="note" style="margin:0 0 10px"><span class="late" style="margin:0">${nLate}</span> ${nLate === 1 ? 'عضو لم ينجز' : 'أعضاء لم ينجزوا'} ورداً منذ 3 أيام أو أكثر. اختر «المتأخرون أولاً» لرؤيتهم.</p>` : ''}
    ${list.length ? `<div class="ptable-wrap"><table class="bk"><thead><tr><th>العضو</th><th>خطة الحفظ</th><th>خطة المراجعة</th><th>آخر مزامنة</th><th></th></tr></thead><tbody>${list.map(m => `
-    <tr><td>${esc(m.name || 'بدون اسم')}<br><span class="note" dir="ltr">${esc(m.email || '')}</span>${stCell(m)}</td><td>${cell(m.plans.hifz)}</td><td>${cell(m.plans.review)}</td><td class="note">${m.plans._at ? new Date(m.plans._at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn') : '—'}</td>
+    <tr><td>${esc(m.name || 'بدون اسم')}<br><span class="note" dir="ltr">${esc(m.email || '')}</span>${stCell(m)}${late(m)}</td><td>${cell(m.plans.hifz)}</td><td>${cell(m.plans.review)}</td><td class="note">${m.plans._at ? new Date(m.plans._at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn') : '—'}</td>
     <td class="n"><button class="btn" type="button" data-mview="${esc(m.id)}">${mOpen === m.id ? 'إخفاء' : 'عرض'}</button></td></tr>
-    ${mOpen === m.id ? `<tr><td colspan="5">${P().readOnlyHTML(m.plans.hifz, 'hifz')}${P().readOnlyHTML(m.plans.review, 'review')}<h3 style="margin:14px 0 8px;font-size:17px">آخر نتائج الاختبارات</h3>${mRes[m.id] ? resTable(mRes[m.id], true, false) : '<p class="note">جارٍ التحميل…</p>'}</td></tr>` : ''}`).join('')}</tbody></table></div>` : '<div class="empty">لا يوجد أعضاء بعد.</div>'}
-   <p class="note">العرض للمتابعة فقط؛ لا يستطيع المشرف تعديل خطة العضو.</p>`;
+    ${mOpen === m.id ? `<tr><td colspan="5">${prn(m) ? `<div class="row" style="margin-bottom:10px">${prn(m)}</div>` : ''}${P().readOnlyHTML(m.plans.hifz, 'hifz')}${P().readOnlyHTML(m.plans.review, 'review')}<h3 style="margin:14px 0 8px;font-size:17px">آخر نتائج الاختبارات</h3>${mRes[m.id] ? resTable(mRes[m.id], true, false) : '<p class="note">جارٍ التحميل…</p>'}</td></tr>` : ''}`).join('')}</tbody></table></div>` : '<div class="empty">لا يوجد أعضاء بعد.</div>'}
+   <p class="note">العرض للمتابعة فقط؛ لا يستطيع المشرف تعديل خطة العضو.</p></details>
+   ${bk}`;
 }
 
 /* ---------- الأحداث ---------- */
@@ -379,12 +405,19 @@ document.addEventListener('click', e => {
   if (t.closest('[data-acheck]')) { loadProfile(); return }
   const ms = t.closest('[data-mset]');
   if (ms) { if (ms.dataset.confirm && !confirm('إيقاف هذه العضوية؟ لن تُحفظ خطط العضو ونتائجه في حسابه حتى تقبله من جديد.')) return; setStatus(ms.dataset.id, ms.dataset.mset, ms); return }
+  if (t.closest('[data-mprintall]')) { const all = (members || []).filter(m => P().live(m.plans.hifz) || P().live(m.plans.review)).sort((SORTS[mSort] || SORTS.new)[1]).map(m => ({ name: m.name || m.email || '', plans: m.plans }));
+    if (!all.length) { alert('لا توجد خطط لدى الأعضاء بعد.'); return } P().printMany(all, 'both'); return }
+  const mp = t.closest('[data-mprint]');
+  if (mp) { const m = members && members.find(x => x.id === mp.dataset.mprint); if (m) P().printPlans(m.plans, m.name || m.email || '', mp.dataset.t); return }
+  if (t.closest('[data-myprint]')) { const st = P().getStore(); P().printPlans(st, profile ? profile.name : '', P().live(st.hifz) ? 'hifz' : 'review'); return }
   const mv = t.closest('[data-mview]');
   if (mv) {
     const id = mv.dataset.mview; mOpen = mOpen === id ? null : id; renderMembers();
     if (mOpen && !mRes[id]) sb.from('quiz_results').select('kind,scope,correct,total,points,taken_at').eq('user_id', id).order('taken_at', { ascending: false }).limit(10).then(r => { mRes[id] = r.error ? [] : (r.data || []); renderMembers() });
   }
 });
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('[data-mfold]')) mListOpen = e.target.open }, true);
+document.addEventListener('change', e => { if (e.target.matches('[data-msort]')) { mSort = e.target.value; LS.set('tq-msort', mSort); mListOpen = true; renderMembers() } });
 document.addEventListener('input', e => { if (e.target.matches('[data-mfilter]')) { mFilter = e.target.value; const pos = e.target.selectionStart; renderMembers(); const i = $('[data-mfilter]'); if (i) { i.focus(); i.setSelectionRange(pos, pos) } } });
 
 function stash(uid){

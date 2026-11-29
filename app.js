@@ -487,11 +487,22 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- admin: banks ---------- */
+const bOpen = new Set();
+const nFiles = n => n === 1 ? 'ملف واحد' : n === 2 ? 'ملفان' : n <= 10 ? n + ' ملفات' : n + ' ملفاً';
+const nQs = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : n <= 10 ? n + ' أسئلة' : n + ' سؤالاً';
 function renderBanksTable(){
   const el = $('#banksTable'); if (!el) return;
+  const bc = $('#banksCount'); if (bc) bc.textContent = banks.length ? `(${nFiles(banks.length)}، ${nQs(banks.reduce((n, b) => n + b.questions.length, 0))})` : '(لا توجد)';
   if (!banks.length) { el.innerHTML = '<div class="empty">لا توجد بنوك أسئلة بعد.</div>'; return }
-  el.innerHTML = '<table class="bk"><thead><tr><th>البنك</th><th>الأسئلة</th><th>أضيف</th><th></th></tr></thead><tbody>' + banks.map(b => `<tr><td>${esc(b.title)}<br><span class="note">${esc(b.file)}</span></td><td class="n">${b.questions.length}</td><td>${b.at ? new Date(b.at).toLocaleDateString('ar-SA') : ''}</td><td class="n"><button class="btn danger" data-del="${esc(b.id)}">حذف</button></td></tr>`).join('') + '</tbody></table>';
+  // تجميع الملفات حسب الجزء (بترتيب المصحف)، وكل جزء قائمة منسدلة
+  const groups = new Map(); banks.forEach(b => { const k = b.sn ? 'j' + b.juz[0] : 'x'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b) });
+  const keys = [...groups.keys()].sort((a, b) => a === 'x' ? 1 : b === 'x' ? -1 : +a.slice(1) - +b.slice(1));
+  const row = b => `<tr><td>${esc(b.title)}<br><span class="note">${esc(b.file)}</span></td><td class="n">${b.questions.length}</td><td>${b.at ? new Date(b.at).toLocaleDateString('ar-SA') : ''}</td><td class="n"><button class="btn danger" data-del="${esc(b.id)}">حذف</button></td></tr>`;
+  el.innerHTML = keys.map(k => { const list = groups.get(k), q = list.reduce((n, b) => n + b.questions.length, 0);
+    return `<details class="fold sub" data-bgrp="${k}" ${bOpen.has(k) ? 'open' : ''}><summary>${k === 'x' ? 'ملفات أخرى' : 'الجزء ' + k.slice(1)} <span class="note">(${nFiles(list.length)}، ${nQs(q)})</span></summary>
+     <table class="bk"><thead><tr><th>البنك</th><th>الأسئلة</th><th>أضيف</th><th></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></details>` }).join('');
 }
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('[data-bgrp]')) d.open ? bOpen.add(d.dataset.bgrp) : bOpen.delete(d.dataset.bgrp) }, true);
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-del]'); if (!b || !sb) return;
   if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'تأكيد الحذف'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'حذف' } }, 4000); return }

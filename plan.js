@@ -195,7 +195,7 @@ function planHTML(plan){
    </div>
    <p style="margin:0 0 8px;font-weight:700">${esc(label)}</p>
    <div class="ptable-wrap"><table class="ptable"><thead><tr><th>اليوم</th><th>التاريخ</th><th>بداية ${type === 'hifz' ? 'الحفظ' : 'المراجعة'}</th><th>النهاية</th><th>التكرار</th><th>التنفيذ</th><th>التقييم</th></tr></thead><tbody>${body}</tbody></table></div>
-   <div class="row" style="margin-top:16px"><button class="btn" data-pedit>تعديل الخطة</button><button class="btn danger" data-pdel>حذف الخطة</button></div>
+   <div class="row" style="margin-top:16px"><button class="btn pri" data-pprint>طباعة / حفظ PDF</button><button class="btn" data-pedit>تعديل الخطة</button><button class="btn danger" data-pdel>حذف الخطة</button></div>
    <p class="note">الخطة محفوظة على هذا الجهاز وهذا المتصفح.</p>`;
 }
 
@@ -238,6 +238,7 @@ document.addEventListener('click', e => {
   const pt = t.closest('[data-ptype]'); if (pt) { type = pt.dataset.ptype; LS.set('tq-plan-type', type); editing = false; anchor = null; render(); return }
   const go = t.closest('[data-goplan]'); if (go) { type = go.dataset.goplan; LS.set('tq-plan-type', type); editing = false; anchor = null }
   if (t.closest('[data-pcancel]')) { editing = false; render(); return }
+  if (t.closest('[data-pprint]')) { printPlans(store(), LS.get('tq-name') || '', type); return }
   if (t.closest('[data-pedit]')) { editing = true; render(); return }
   const del = t.closest('[data-pdel]');
   if (del) {
@@ -330,5 +331,105 @@ function readOnlyHTML(plan, t){
     return `<tr class="${r.date === T ? 'today' : ''} ${e.done ? 'done' : ''}"><td>${DAYS[d.getDay()]}</td><td>${fGreg.format(d)}</td><td>${esc(f.page)}<small>${esc(f.sur)}</small></td><td>${esc(to.page)}<small>${esc(to.sur)}</small></td><td class="c">${+e.count || 0}/${c.target}</td><td class="c">${e.done ? '✓' : (r.date < T ? '✗' : '')}</td><td class="c">${e.rate ? e.rate + '/10' : '–'}</td></tr>` }).join('') : '<tr><td colspan="7" class="note" style="text-align:center">لا أوراد في الأسبوعين الماضيين ولا الأسبوع القادم.</td></tr>'}</tbody></table></div>
   <p class="note">يعرض الجدول الأسبوعين الماضيين والأسبوع القادم.</p>`;
 }
-window.TQPlan = { schedule, fmtAmount, pageOrder, merge, getStore: store, setStore, summary, readOnlyHTML, live };
+
+/* ---------- طباعة الخطة / حفظها PDF ---------- */
+// يفتح صفحة طباعة مستقلة فيها خيارات: الخطة، الاتجاه، حجم العرض، الفترة، وطريقة التعبئة
+function printData(plan, t){
+  const p = live(plan); if (!p) return null;
+  const c = p.cfg, s = schedule(c), log = p.log || {}, st = stats(p, s.rows);
+  const scopeTxt = c.scope === 'all' ? 'المصحف كاملاً' : c.scope === 'juz' ? `من الجزء ${c.from} إلى الجزء ${c.to}` : `من سورة ${SUR[c.from]} إلى سورة ${SUR[c.to]}`;
+  const rows = s.rows.map(r => { const d = parse(r.date), e = log[r.date] || {}, f = fmtFrom(r.from), to = fmtTo(r.to);
+    return { n: r.n + 1, date: r.date, m: r.date.slice(0, 7), ml: fMonth.format(d) + (fHMonth ? ' — ' + fHMonth.format(d) : ''), day: DAYS[d.getDay()], hj: fHijri ? fHijri.format(d) : '', gr: fGreg.format(d),
+      fp: f.page, fs: f.sur, tp: to.page, ts: to.sur, cnt: +e.count || 0, done: !!e.done, rate: e.rate ? +e.rate : null } });
+  return { t, title: TITLES[t], scope: scopeTxt, dir: c.dir === 'back' ? 'من النهاية إلى البداية' : 'من البداية إلى النهاية', per: fmtPer(s), days: c.days.map(i => DAYS[i]).join('، '), target: c.target,
+    start: rows.length ? rows[0].gr : '–', end: rows.length ? rows[rows.length - 1].gr : '–', total: rows.length, done: st.done, pct: rows.length ? Math.round(st.done / rows.length * 100) : 0, avg: st.avg == null ? null : +st.avg.toFixed(1), rows };
+}
+function printPlans(plans, name, first){ printMany([{ name, plans }], first) }
+// list: [{ name, plans: { hifz, review } }] — عضو واحد أو كل الأعضاء (كل خطة تبدأ بصفحة جديدة)
+function printMany(list, first){
+  const D = list.map(m => { const o = { name: m.name || '', p: {} }; ['hifz', 'review'].forEach(k => { const d = printData((m.plans || {})[k], k); if (d) o.p[k] = d }); return o }).filter(m => Object.keys(m.p).length);
+  if (!D.length) { alert('لا توجد خطة لطباعتها.'); return }
+  const w = window.open('', '_blank'); if (!w) { alert('منع المتصفح فتح صفحة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.'); return }
+  // ألوان المظهر الحالي والشعار نفسه (مضمَّن، فلا يحتاج تحميلاً)
+  const cs = getComputedStyle(document.documentElement), v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
+  const vars = `--deep:${v('--deep', '#0f3d3e')};--deep2:${v('--deep2', '#0b2e2f')};--gold:${v('--gold', '#c8a24a')};--gold3:${v('--gold3', '#e9d08a')};--star-ink:${v('--star-ink', '#f3e6bd')}`;
+  const logoEl = document.querySelector('.brand svg'), logo = logoEl ? logoEl.outerHTML.replace(/class="[^"]*"/, 'class="lg"') : '';
+  const has = k => D.some(m => m.p[k]), many = D.length > 1;
+  const tOpts = [['hifz', 'خطة الحفظ'], ['review', 'خطة المراجعة']].filter(([k]) => has(k));
+  if (tOpts.length > 1) tOpts.push(['both', 'الخطتان معاً']);
+  const sel = tOpts.some(([k]) => k === first) ? first : tOpts[0][0];
+  const J = x => JSON.stringify(x).replace(/</g, '\\u003c');
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طباعة الخطط</title>
+<style id="pg">@page{size:A4 portrait;margin:12mm 10mm 14mm}</style>
+<style>
+:root{${vars}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#14221f;background:#e9ece8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d9dfd9;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.bar label{display:flex;flex-direction:column;font-size:12px;color:#5b6a66;gap:3px}
+.bar select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #cfd8cf;border-radius:8px;background:#fff;min-height:38px;max-width:260px}
+.bar .go{font:inherit;font-weight:700;background:var(--deep);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;min-height:40px}
+.bar .hint{flex-basis:100%;font-size:12px;color:#5b6a66;margin:0}
+.paper{background:#fff;margin:16px auto;box-shadow:0 4px 20px rgba(0,0,0,.12);padding:12mm 10mm}
+.portrait .paper{width:210mm;min-height:297mm}.landscape .paper{width:297mm;min-height:210mm}
+@media (max-width:820px){.paper{width:auto!important;min-height:0!important;margin:10px;padding:12px}}
+.head{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+.head .lg{width:50px;height:50px;flex:none}.head h1{font:700 22px "Noto Kufi Arabic",sans-serif;margin:0;color:var(--deep)}
+.head .who{margin-inline-start:auto;text-align:left;font-size:13px;color:#5b6a66}.head .who b{display:block;font-size:16px;color:#14221f}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+.meta div{border:1px solid #dfe5df;border-radius:8px;padding:5px 8px;font-size:12px;color:#5b6a66}.meta b{display:block;color:#14221f;font-size:13px}
+table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
+th{background:var(--deep);color:#fff;font-weight:700;font-size:12.5px;padding:6px 4px;border:1px solid var(--deep)}
+td{border:1px solid #cfd8cf;padding:4px 5px;text-align:center;vertical-align:middle}
+td small{display:block;color:#5b6a66;font-size:11px}
+tr.mon td{background:#f4f1e6;font-weight:700;text-align:right;color:var(--deep);border-color:#e2dcc6}
+tr.done td{background:#eef7f1}
+.box{display:inline-block;width:18px;height:18px;border:1.5px solid #5b6a66;border-radius:4px;vertical-align:middle;line-height:15px;font-weight:700;color:#1d7a4f}
+.line{display:inline-block;min-width:44px;border-bottom:1px dotted #5b6a66;height:16px}
+.foot{margin-top:12px;display:flex;justify-content:space-between;font-size:11.5px;color:#5b6a66;border-top:1px solid #dfe5df;padding-top:6px}
+.foot b{color:var(--gold);font-family:"Noto Kufi Arabic",sans-serif}
+@media print{body{background:#fff}.bar{display:none}.paper{box-shadow:none;margin:0;padding:0;width:auto!important;min-height:0!important}.paper+.paper{break-before:page;page-break-before:always}}
+</style></head><body>
+<div class="bar">
+ <label>الخطة<select id="t">${tOpts.map(([k, t]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+ ${many ? `<label>الأعضاء<select id="m"><option value="all">كل الأعضاء (${D.length})</option>${D.map((m, i) => `<option value="${i}">${esc(m.name || 'بدون اسم')}</option>`).join('')}</select></label>` : ''}
+ <label>الاتجاه<select id="o"><option value="portrait">عمودي</option><option value="landscape">أفقي</option></select></label>
+ <label>حجم العرض<select id="z"><option value="0.7">70%</option><option value="0.8">80%</option><option value="0.9">90%</option><option value="1" selected>100%</option><option value="1.1">110%</option><option value="1.25">125%</option></select></label>
+ <label>الفترة<select id="r"></select></label>
+ <label>الخانات<select id="f"><option value="log">بما سجّله العضو</option><option value="blank">فارغة للتعبئة باليد</option></select></label>
+ <button class="go" id="go" type="button">طباعة / حفظ PDF</button>
+ <p class="hint">لحفظ ملف PDF: اضغط الزر، ثم اختر من نافذة الطباعة «حفظ بتنسيق PDF» (Save as PDF) بدل الطابعة.${many ? ' كل خطة تبدأ في صفحة جديدة.' : ''}</p>
+</div>
+<div id="out" class="portrait"></div>
+<script>
+const D=${J(D)},LOGO=${J(logo)};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+function items(){const t=$('#t').value,mv=$('#m')?$('#m').value:'all',ks=t==='both'?['hifz','review']:[t],out=[];
+ D.forEach((m,i)=>{if(mv!=='all'&&+mv!==i)return;ks.forEach(k=>{if(m.p[k])out.push({name:m.name,d:m.p[k]})})});return out}
+function ranges(){const mp=new Map();items().forEach(x=>x.d.rows.forEach(r=>{if(!mp.has(r.m))mp.set(r.m,r.ml)}));const ms=[...mp.entries()].sort((a,b)=>a[0].localeCompare(b[0])),cur=today.slice(0,7);
+ const o=[['all','الخطة كاملة'],['next','من اليوم إلى نهاية الخطة']];ms.forEach(([m,l])=>o.push([m,(m===cur?'الشهر الحالي: ':'')+l]));
+ const old=$('#r').value;$('#r').innerHTML=o.map(([v,t])=>'<option value="'+v+'">'+esc(t)+'</option>').join('');if(o.some(x=>x[0]===old))$('#r').value=old;else if(ms.some(x=>x[0]===cur)&&D.length>1)$('#r').value=cur}
+function sheet(name,d,r,blank,lbl){
+ const rows=d.rows.filter(x=>r==='all'?true:r==='next'?x.date>=today:x.m===r);let last='',body='';
+ rows.forEach(x=>{if(x.m!==last&&r!==x.m){last=x.m;body+='<tr class="mon"><td colspan="9">'+esc(x.ml)+'</td></tr>'}
+  const dn=!blank&&x.done;body+='<tr class="'+(dn?'done':'')+'"><td>'+x.n+'</td><td>'+x.day+'</td><td>'+esc(x.hj)+'<small>'+esc(x.gr)+'</small></td><td>'+esc(x.fp)+'<small>'+esc(x.fs)+'</small></td><td>'+esc(x.tp)+'<small>'+esc(x.ts)+'</small></td>'
+  +'<td>'+(blank||!x.cnt?'<span class="line"></span>':x.cnt)+' <small>من '+d.target+'</small></td><td><span class="box">'+(dn?'✓':'')+'</span></td><td>'+(blank||!x.rate?'<span class="line"></span>':x.rate)+' <small>من 10</small></td><td><span class="line" style="min-width:70px"></span></td></tr>'});
+ if(!rows.length)body='<tr><td colspan="9" style="padding:20px;color:#5b6a66">لا توجد أوراد في هذه الفترة.</td></tr>';
+ return '<section class="paper"><div class="head">'+LOGO+'<div><h1>'+esc(d.title)+'</h1><div style="font-size:12.5px;color:#5b6a66">'+esc(d.scope)+' — '+esc(d.dir)+'</div></div><div class="who">'+(name?'<b>'+esc(name)+'</b>':'')+esc(lbl)+'</div></div>'
+ +'<div class="meta"><div>الورد اليومي<b>'+esc(d.per)+'</b></div><div>أيام '+(d.t==='hifz'?'الحفظ':'المراجعة')+'<b>'+esc(d.days)+'</b></div><div>البداية والنهاية<b>'+esc(d.start)+' — '+esc(d.end)+'</b></div><div>الإنجاز<b>'+d.done+' من '+d.total+' ('+d.pct+'%)'+(d.avg==null?'':' · تقييم '+d.avg)+'</b></div></div>'
+ +'<table><thead><tr><th>م</th><th>اليوم</th><th>التاريخ</th><th>البداية</th><th>النهاية</th><th>التكرار</th><th>التنفيذ</th><th>التقييم</th><th>ملاحظات</th></tr></thead><tbody>'+body+'</tbody></table>'
+ +'<div class="foot"><span>مراجعة التفسير · طُبعت في '+new Date().toLocaleDateString('ar-u-ca-gregory-nu-latn')+'</span><b>تصميم طارق الشمري</b></div></section>'}
+function draw(){const r=$('#r').value,blank=$('#f').value==='blank',o=$('#o').value,z=+$('#z').value,lbl=$('#r').selectedOptions[0]?$('#r').selectedOptions[0].text:'';
+ $('#pg').textContent='@page{size:A4 '+o+';margin:12mm 10mm 14mm}';$('#out').className=o;$('#out').style.zoom=z;
+ const it=items();$('#out').innerHTML=it.map(x=>sheet(x.name,x.d,r,blank,lbl)).join('');
+ const t=$('#t').selectedOptions[0].text,mv=$('#m')?$('#m').value:'0';document.title=(mv==='all'?t+' - كل الأعضاء':t+(it[0]&&it[0].name?' - '+it[0].name:''))}
+$('#t').onchange=()=>{ranges();draw()};if($('#m'))$('#m').onchange=()=>{ranges();draw()};['#o','#z','#r','#f'].forEach(s=>$(s).onchange=draw);$('#go').onclick=()=>window.print();
+ranges();draw();
+<\/script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+</body></html>`;
+  w.document.open(); w.document.write(html); w.document.close();
+}
+window.TQPlan = { schedule, fmtAmount, pageOrder, merge, getStore: store, setStore, summary, readOnlyHTML, live, printPlans, printMany };
 })();

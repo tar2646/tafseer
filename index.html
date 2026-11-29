@@ -201,6 +201,23 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .amsg.no{background:var(--badbg);color:var(--bad)}
 .bkp{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .bkp summary{cursor:pointer;font-weight:700;color:var(--gold2)}
+.qnav{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:-4px 0 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.qnav button{min-height:38px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.qnav button:hover{border-color:var(--gold)}
+.qnav button[hidden]{display:none}
+.fold.sub{margin-top:8px;background:var(--card)}
+.fold.danger{border-color:var(--bad)}.fold.danger>summary{color:var(--bad)}
+.late{display:inline-block;margin-top:4px;font-size:12px;border-radius:99px;padding:1px 8px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad);white-space:nowrap}
+.msort{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msort select{min-height:40px}
+.fold{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);margin-top:12px}
+.fold>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"◀";font-size:11px;color:var(--gold2);transition:transform .2s}
+.fold[open]>summary::before{transform:rotate(-90deg)}
+.fold>:not(summary){padding:0 14px 14px}
+.sect{font-size:20px;margin:28px 0 12px;padding-top:14px;border-top:2px solid var(--line)}
+.reqs.hot{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--bg))}
 .nbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:#c0392b;color:#fff;font-size:12px;font-weight:700;line-height:1;vertical-align:middle}
 .nbadge[hidden]{display:none}
 .panel.pend{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
@@ -393,6 +410,19 @@ footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font
 
   <div id="adminBody" hidden>
    <div class="row" style="justify-content:space-between;margin-bottom:14px"><p class="note" id="roleLine" style="margin:0"></p><button class="btn ghost" data-logout>تسجيل الخروج</button></div>
+   <nav class="qnav" aria-label="أقسام الإدارة"><button type="button" data-jump="membersPanel">الأعضاء<span class="nbadge" id="qnBadge" hidden></span></button><button type="button" data-jump="staffPanel" data-need="staffPanel">المشرفون</button><button type="button" data-jump="secQ">الأسئلة</button><button type="button" data-jump="secDanger" data-need="ownerPanel">إجراءات خطرة</button></nav>
+   <div class="panel" id="membersPanel" hidden></div>
+   <div class="panel" id="staffPanel" hidden>
+    <h2>المدير والمشرفون</h2>
+    <ul class="staff" id="staffList"></ul>
+    <form class="row" id="staffForm">
+     <div style="flex:2 1 220px"><label class="f" for="sEmail">بريد المشرف</label><input type="text" id="sEmail" inputmode="email" dir="ltr"></div>
+     <div style="flex:1 1 140px"><label class="f" for="sRole">الصلاحية</label><select id="sRole"><option value="supervisor">مشرف</option><option value="admin">مدير</option></select></div>
+     <button class="btn pri" type="submit" style="align-self:end">إضافة</button>
+    </form>
+    <p class="note" id="staffMsg"></p>
+   </div>
+   <h2 class="sect" id="secQ">الأسئلة</h2>
    <div class="panel">
     <h2>استخراج أسئلة من ملف PDF</h2>
     <div class="drop" id="drop" tabindex="0" role="button">اسحب ملف PDF هنا أو اضغط لاختياره<br><span class="note" id="fileName">لم يُختر ملف</span></div>
@@ -423,22 +453,12 @@ footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font
      <div class="row" style="margin-top:12px"><button class="btn gold" type="button" id="bkSave">حفظ المحدّد</button><button class="btn" type="button" id="bkCancel">إلغاء</button></div>
     </div>
     <p class="note" id="bkMsg"></p>
-    <div id="banksTable"></div></div>
-   <div class="panel" id="membersPanel" hidden></div>
-   <div class="panel" id="staffPanel" hidden>
-    <h2>المدير والمشرفون</h2>
-    <ul class="staff" id="staffList"></ul>
-    <form class="row" id="staffForm">
-     <div style="flex:2 1 220px"><label class="f" for="sEmail">بريد المشرف</label><input type="text" id="sEmail" inputmode="email" dir="ltr"></div>
-     <div style="flex:1 1 140px"><label class="f" for="sRole">الصلاحية</label><select id="sRole"><option value="supervisor">مشرف</option><option value="admin">مدير</option></select></div>
-     <button class="btn pri" type="submit" style="align-self:end">إضافة</button>
-    </form>
-    <p class="note" id="staffMsg"></p>
-   </div>
-   <div class="panel" id="ownerPanel" hidden>
-    <h2>لوحة الصدارة</h2>
-    <p class="note">يمسح جميع النقاط المسجّلة لكل المشاركين. لا يمكن التراجع عنه.</p>
-    <button class="btn danger" id="resetLb">تصفير لوحة الصدارة</button>
+    <details class="fold" id="banksFold"><summary>ملفات الأسئلة <span class="note" id="banksCount"></span></summary><div id="banksTable"></div></details></div>
+   <div id="ownerPanel" hidden>
+    <h2 class="sect" id="secDanger">إجراءات خطرة</h2>
+    <details class="fold danger"><summary>تصفير لوحة الصدارة</summary>
+     <p class="note" style="margin-top:0">يمسح جميع النقاط المسجّلة لكل المشاركين. لا يمكن التراجع عنه.</p>
+     <button class="btn danger" id="resetLb">تصفير لوحة الصدارة</button></details>
    </div>
   </div>
  </section>
@@ -448,6 +468,11 @@ footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font
  <div class="credit">تصميم طارق الشمري</div>
 </footer>
 <script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-jump]');if(!b)return;var t=document.getElementById(b.dataset.jump);if(!t)return;var y=t.getBoundingClientRect().top+scrollY-64;scrollTo({top:y,behavior:'smooth'})});
+function qnavSync(){document.querySelectorAll('.qnav [data-need]').forEach(function(b){var p=document.getElementById(b.dataset.need);var h=!p||p.hidden;if(b.hidden!==h)b.hidden=h})}
+new MutationObserver(qnavSync).observe(document.getElementById('adminBody'),{subtree:true,attributes:true,attributeFilter:['hidden']});qnavSync();
+</script>
+<script>
 (function(){var M={asil:"#0f3d3e",makhtuta:"#8f5a12",layl:"#0c1630"};
 function apply(k){if(!M[k])k="asil";var r=document.documentElement;if(k==="asil")delete r.dataset.skin;else r.dataset.skin=k;
 try{localStorage.setItem("tq-skin",k)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[k];
@@ -456,10 +481,10 @@ document.querySelectorAll(".skins button").forEach(function(b){b.onclick=functio
 apply(document.documentElement.dataset.skin||"asil");})();
 </script>
 
-<script src="config.js?v=14"></script>
+<script src="config.js?v=16"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=14"></script>
-<script src="plan.js?v=14"></script>
-<script src="account.js?v=14"></script>
+<script src="app.js?v=16"></script>
+<script src="plan.js?v=16"></script>
+<script src="account.js?v=16"></script>
 </body>
 </html>
