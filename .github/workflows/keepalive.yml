@@ -1,0 +1,38 @@
+# يُبقي مشروع Supabase نشطاً حتى لا يُوقَف بسبب قلة الاستخدام (الخطة المجانية توقف المشروع بعد أسبوع بلا نشاط).
+# يعمل تلقائياً كل 3 أيام، ويمكن تشغيله يدوياً من تبويب Actions.
+# لا يحتاج أي مفتاح سري: يستخدم الرابط والمفتاح العام الموجودين في config.js.
+name: Keep Supabase alive
+
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' config.js | head -1)
+          KEY=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+' config.js | head -1)
+          test -n "$URL" && test -n "$KEY" || { echo "لم أجد الرابط أو المفتاح في config.js"; exit 1; }
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/banks?select=id&limit=1" -H "apikey: $KEY")
+          echo "Supabase → $code"
+          test "$code" = "200" || { echo "Supabase لم يستجب (قد يكون المشروع متوقفاً): افتح لوحة Supabase واضغط Resume project"; exit 1; }
+
+      # GitHub يوقف المهام المجدولة إذا لم يتغير المستودع 60 يوماً؛ نحدّث ملفاً صغيراً كل 50 يوماً لتبقى تعمل
+      - name: Keep the schedule active
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 50 * 86400 )) ]; then
+            date -u +%F > .github/keepalive.txt
+            git config user.name "keepalive-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/keepalive.txt && git commit -m "keepalive" && git push
+          fi
