@@ -361,16 +361,6 @@ body:has(#hero:not([hidden])) :is(main,footer){position:relative;z-index:2}
 .sc .card{transition:border-color .5s,box-shadow .5s}.sc.now .card{border-color:color-mix(in srgb,var(--gold) 75%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.32),0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
 #homeMsg{position:fixed;z-index:70;inset-inline:16px;bottom:calc(86px + env(safe-area-inset-bottom));width:fit-content;max-width:min(92vw,460px);margin:0 auto;padding:11px 20px;border-radius:18px;background:var(--deep2);border:1px solid var(--gold);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.4)}#homeMsg:empty{display:none}
 body:has(#hero:not([hidden])) header{pointer-events:none}header .top,.hero>div{pointer-events:auto}
-/* فهرس الأقسام: شريط زجاجي تحت المجسم، وفي الجوال فوق القائمة */
-.ix{position:fixed;z-index:45;display:flex;justify-content:center;gap:2px;padding:4px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.07)),color-mix(in srgb,var(--deep2) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);width:max-content}
-body:has(#hero[hidden]) .ix{display:none}
-.ix button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 13px;border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .3s}
-.ix i{width:9px;height:9px;flex:none;border:1.6px solid var(--gold3);transform:rotate(45deg);transition:.3s}.ix .on i{background:var(--on-gold);border-color:var(--on-gold)}
-.ix .on{background:var(--gold3);color:var(--on-gold);font-weight:700}.ix button:not(.on):hover{background:rgba(255,255,255,.12)}
-.ix button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(max-width:1279px){.ix button:not(.on) span{display:none}.ix button:not(.on){padding:0;min-width:38px}}
-@media(min-width:900px){.ix{--w:min(1320px,100vw - 84px);bottom:18px;left:calc((100vw - 84px - var(--w))/2 + var(--w)/4);transform:translateX(-50%)}.arch .h3d{bottom:84px}}
-@media(max-width:899px){.ix{inset-inline:0;margin:auto;bottom:calc(78px + env(safe-area-inset-bottom))}.ix button{min-height:38px}.ix button:not(.on){min-width:36px}body:has(#hero:not([hidden])){padding-bottom:calc(136px + env(safe-area-inset-bottom))}#homeMsg{bottom:calc(132px + env(safe-area-inset-bottom))}}
 /* وِرد اليوم للعضو */
 .hero>.member>h1,.hero>.member>p:not(.hay){display:none}
 .mine-today h1{margin-bottom:12px}
@@ -638,13 +628,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){
 apply(document.documentElement.dataset.skin||"petrol");})();
 </script>
 
-<script src="config.js?v=19"></script>
+<script src="config.js?v=20"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=19"></script>
-<script src="plan.js?v=19"></script>
-<script src="account.js?v=19"></script>
-<script src="home.js?v=19"></script>
+<script src="app.js?v=20"></script>
+<script src="plan.js?v=20"></script>
+<script src="account.js?v=20"></script>
+<script src="home.js?v=20"></script>
 <script>/* المشهد الثلاثي الأبعاد: يُحمَّل بعد اكتمال الصفحة، ولا يُحمَّل عند توفير البيانات */
-addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=19').catch(function(){})},300)});</script>
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=20').catch(function(){})},300)});</script>
 </body>
 </html>
