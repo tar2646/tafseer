@@ -1,8 +1,8 @@
 // عامل الخدمة: يجعل الموقع قابلاً للتثبيت ويعمل دون إنترنت (اختبار الحفظ وآخر بنك أسئلة محفوظ)
-const VERSION = 'tq-v16';
+const VERSION = 'tq-v17';
 const SHELL = [
-  './', './index.html', './app.js?v=16', './plan.js?v=16', './account.js?v=16', './config.js?v=16', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
+  './', './index.html', './app.js?v=17', './plan.js?v=17', './account.js?v=17', './home.js?v=17', './config.js?v=17', './manifest.webmanifest',
+  './fonts/UthmanicHafs.woff2', './fonts/UthmanTN1.woff2', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

@@ -130,7 +130,7 @@ function formHTML(c, isEdit){
     <div><label class="f" for="pMode">طريقة التحديد</label><select id="pMode" name="mode">${opts([['amount','أحدد مقدار الورد اليومي'],['days','أحدد عدد الأيام لإتمام النطاق']], c.mode)}</select></div>
     <div data-m="amount" ${c.mode === 'amount' ? '' : 'hidden'}><label class="f" for="pAmount">الورد اليومي</label><select id="pAmount" name="amount">${opts(AMOUNTS[type].map(u => [u, fmtAmount(u)]), c.amount)}</select></div>
     <div data-m="days" ${c.mode === 'days' ? '' : 'hidden'}><label class="f" for="pTotal">عدد الأيام (أيام التقويم)</label><input type="number" id="pTotal" name="totalDays" min="1" max="3650" value="${+c.totalDays || 30}"></div>
-    <div><label class="f" for="pStart">تاريخ البدء</label><input type="date" id="pStart" name="start" value="${esc(c.start)}" style="min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%;color:inherit"></div>
+    <div><label class="f" for="pStart">تاريخ البدء</label><input type="date" id="pStart" name="start" value="${esc(c.start)}" style="min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);width:100%;color:inherit"></div>
     <div><label class="f" for="pTarget">عدد التكرار المستهدف لكل ورد</label><input type="number" id="pTarget" name="target" min="1" max="1000" value="${+c.target || 1}"></div>
    </div>
    <fieldset style="border:0;padding:0;margin:14px 0 0"><legend class="f" style="font-size:14px;color:var(--mute);margin-bottom:6px">أيام ${type === 'hifz' ? 'الحفظ' : 'المراجعة'} في الأسبوع</legend>
@@ -164,6 +164,20 @@ function periodOf(d){
   if (view === 'week') { const s = addDays(d, -d.getDay()); return [s, addDays(s, 6)] }
   return [new Date(d.getFullYear(), d.getMonth(), 1), new Date(d.getFullYear(), d.getMonth() + 1, 0)];
 }
+// خريطة الالتزام: آخر 30 يوماً من أيام الخطة
+function heatHTML(rows, log){
+  const T = today(), by = new Map(rows.map(r => [r.date, r]));
+  if (!rows.length || rows[0].date > iso(T)) return '';
+  let done = 0, due = 0;
+  const cells = Array.from({ length: 30 }, (_, i) => {
+    const d = addDays(T, i - 29), k = iso(d), e = log[k] || {}, has = by.has(k), part = !e.done && +e.count > 0;
+    if (has) { due++; if (e.done) done++ }
+    const txt = !has ? 'لا ورد' : e.done ? 'مكتمل' : part ? 'بعض الورد' : 'لم يُنجز';
+    return `<i class="${!has ? 'off' : e.done ? 'l2' : part ? 'l1' : ''}${i === 29 ? ' td' : ''}" title="${DAYS[d.getDay()]} ${fGreg.format(d)}: ${txt}"></i>`;
+  }).join('');
+  return `<div class="panel" style="margin-top:18px"><h2>الالتزام في آخر 30 يوماً</h2><div class="hm" role="img" aria-label="أنجزت ${done} من ${due} ورداً في آخر 30 يوماً">${cells}</div>
+   <p class="note hk"><span><i style="background:var(--gold)"></i>مكتمل</span><span><i class="l1" style="background:color-mix(in srgb,var(--gold) 38%,transparent)"></i>بعض الورد</span><span><i></i>لم يُنجز</span><span><i style="border-style:dashed;opacity:.5"></i>لا ورد</span></p></div>`;
+}
 function planHTML(plan){
   const c = plan.cfg, s = schedule(c), rows = s.rows, log = plan.log || {};
   if (!anchor) { const t = today(), first = rows.length ? parse(rows[0].date) : t, last = rows.length ? parse(rows[rows.length - 1].date) : t; anchor = t < first ? first : t > last ? last : t }
@@ -195,6 +209,7 @@ function planHTML(plan){
    </div>
    <p style="margin:0 0 8px;font-weight:700">${esc(label)}</p>
    <div class="ptable-wrap"><table class="ptable"><thead><tr><th>اليوم</th><th>التاريخ</th><th>بداية ${type === 'hifz' ? 'الحفظ' : 'المراجعة'}</th><th>النهاية</th><th>التكرار</th><th>التنفيذ</th><th>التقييم</th></tr></thead><tbody>${body}</tbody></table></div>
+   ${heatHTML(rows, log)}
    <div class="row" style="margin-top:16px"><button class="btn pri" data-pprint>طباعة / حفظ PDF</button><button class="btn" data-pedit>تعديل الخطة</button><button class="btn danger" data-pdel>حذف الخطة</button></div>
    <p class="note">الخطة محفوظة على هذا الجهاز وهذا المتصفح.</p>`;
 }
@@ -218,7 +233,7 @@ function openCounter(date){
 }
 function paintCounter(){
   const p = live(store()[type]), n = +getLog(cDate).count || 0, t = p ? p.cfg.target : 0;
-  $('#cNum').textContent = n; $('#cTarget').textContent = t ? `الهدف: ${t}` : '';
+  $('#cNum').textContent = n; $('#cTarget').textContent = t ? `الهدف: ${t}` : ''; $('#cTap').style.setProperty('--p', t ? Math.min(1, n / t) : 0);
   $('#counterOv').classList.toggle('full', t && n >= t);
 }
 function closeCounter(){
@@ -233,8 +248,10 @@ function bump(d){
 }
 
 /* ---------- الأحداث ---------- */
+// عناصر وِرد اليوم في الرئيسية تحدد نوع خطتها بـ data-of
+const ofType = t => { const o = t.closest('[data-of]'); if (o && o.dataset.of !== type) { type = o.dataset.of; LS.set('tq-plan-type', type); anchor = null } };
 document.addEventListener('click', e => {
-  const t = e.target;
+  const t = e.target; ofType(t);
   const pt = t.closest('[data-ptype]'); if (pt) { type = pt.dataset.ptype; LS.set('tq-plan-type', type); editing = false; anchor = null; render(); return }
   const go = t.closest('[data-goplan]'); if (go) { type = go.dataset.goplan; LS.set('tq-plan-type', type); editing = false; anchor = null }
   if (t.closest('[data-pcancel]')) { editing = false; render(); return }
@@ -251,7 +268,7 @@ document.addEventListener('click', e => {
   const cb = t.closest('[data-count]'); if (cb) { openCounter(cb.dataset.count); return }
 });
 document.addEventListener('change', e => {
-  const t = e.target;
+  const t = e.target; ofType(t);
   if (t.dataset.done) { setLog(t.dataset.done, { done: t.checked }); render(); renderHome(); return }
   if (t.dataset.rate !== undefined && t.classList.contains('prate')) { setLog(t.dataset.rate, { rate: t.value === '' ? null : +t.value }); render(); return }
   if (t.closest('#planForm')) {
@@ -295,6 +312,18 @@ function renderHome(){
     const s = schedule(p.cfg), T = iso(today()), r = s.rows.find(x => x.date === T), st = stats(p, s.rows);
     el.textContent = (r ? `ورد اليوم: ${fmtFrom(r.from).page} (${fmtFrom(r.from).sur}) ← ${fmtTo(r.to).page}${(p.log || {})[T] && p.log[T].done ? ' ✓' : ''}` : 'لا يوجد ورد اليوم.') + ` — أنجزت ${st.done} من ${s.rows.length}`;
   });
+  document.dispatchEvent(new CustomEvent('tq:today'));
+}
+// وِرد اليوم من كل خطة، أو اليوم القادم إن لم يكن اليوم من أيامها
+function todayList(){
+  const T = iso(today()), st = store();
+  return ['hifz', 'review'].map(k => {
+    const p = live(st[k]); if (!p) return null;
+    const rows = schedule(p.cfg).rows, r = rows.find(x => x.date === T), e = (p.log || {})[T] || {};
+    if (!r) { const n = rows.find(x => x.date > T); return { type: k, title: TITLES[k], next: n ? `${DAYS[parse(n.date).getDay()]} ${fGreg.format(parse(n.date))}` : '' } }
+    const f = fmtFrom(r.from), t = fmtTo(r.to);
+    return { type: k, title: TITLES[k], date: T, from: `${f.page} (${f.sur})`, to: `${t.page} (${t.sur})`, count: +e.count || 0, target: +p.cfg.target || 1, done: !!e.done };
+  }).filter(Boolean);
 }
 view = LS.get('tq-plan-view') === 'month' ? 'month' : 'week';
 document.addEventListener('tq:view', e => { if (e.detail === 'plan') { editing = false; render() } if (e.detail === 'home') renderHome() });
@@ -431,5 +460,5 @@ ranges();draw();
 </body></html>`;
   w.document.open(); w.document.write(html); w.document.close();
 }
-window.TQPlan = { schedule, fmtAmount, pageOrder, merge, getStore: store, setStore, summary, readOnlyHTML, live, printPlans, printMany };
+window.TQPlan = { today: todayList, schedule, fmtAmount, pageOrder, merge, getStore: store, setStore, summary, readOnlyHTML, live, printPlans, printMany };
 })();

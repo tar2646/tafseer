@@ -65,7 +65,7 @@ const PERMS = `<details class="src"><summary>الصلاحيات في الموق�
 
 function render(){
   const r = $('#accountRoot'); if (!r) return;
-  const nav = $('#navAccount'); if (nav) nav.textContent = T.session ? 'حسابي' : 'دخول';
+  const top = $('#topAccount'); if (top) top.textContent = T.session ? 'حسابي' : 'دخول';
   const note = msg ? `<p class="amsg ${msgOk ? 'ok' : 'no'}" role="status">${esc(msg)}</p>` : '';
   if (!sb) { r.innerHTML = '<div class="empty">العضوية غير مفعّلة: لم يُربط الموقع بقاعدة البيانات.</div>'; return }
   if (!ready) { r.innerHTML = '<div class="empty">جارٍ التحقق من الدخول…</div>'; return }

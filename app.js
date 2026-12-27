@@ -42,7 +42,8 @@ const sb = (CFG.supabaseUrl && CFG.supabaseKey && window.supabase) ? window.supa
 let role = null, session = null;
 
 // مشاركة الاتصال مع ملفات الخطة والحساب
-window.TQ = { sb, get session(){ return session }, get role(){ return role }, refreshRole: () => refreshRole(), show: v => show(v) };
+window.TQ = { sb, get session(){ return session }, get role(){ return role }, refreshRole: () => refreshRole(), show: v => show(v),
+  loadSurah: n => loadSurah(n), surName: n => SUR[n], hifzStart: () => { const g = hifzScope().segs[0]; return { s: g.s, a: g.a1 } } };
 
 /* ---------- player identity (per device) ---------- */
 let pid = LS.get('tq-pid');
@@ -284,6 +285,7 @@ async function finish(){
   const k = quiz.kind;
   $('#rTitle').textContent = 'نتيجة ' + quiz.label; $('#rPts').textContent = quiz.pts; $('#rOk').textContent = quiz.ok; $('#rOf').textContent = quiz.qs.length;
   const wrong = quiz.answers.filter(a => !a.ok);
+  document.dispatchEvent(new CustomEvent('tq:result', { detail: { correct: quiz.ok, total: quiz.qs.length, full: quiz.answers.length >= quiz.total } }));
   $('#rReview').innerHTML = wrong.length
     ? '<h3>مراجعة الأخطاء</h3>' + wrong.map(a => `<div class="rv"><p><b>${esc(a.q.q)}</b>${a.q.ayah ? `<span class="ayah">﴿${esc(a.q.ayah)}﴾</span>` : ''}</p><p class="u">إجابتك: ${esc(a.q.options[a.pick])}</p><p class="a">الصحيح: ${esc(a.q.options[a.q.answer])}</p><details class="src"><summary>مصدر المعلومة</summary><div>${esc(a.q.src)}</div></details></div>`).join('')
     : '<p class="note">أحسنت! لا أخطاء في هذا الاختبار.</p>';

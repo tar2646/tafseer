@@ -3,46 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f3d3e">
+<meta name="theme-color" content="#0d4560">
 <meta name="description" content="اختبارات ومراجعة في التفسير وحفظ القرآن الكريم، وخطط للحفظ والمراجعة">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مراجعة التفسير">
 <title>مراجعة التفسير</title>
-<script>try{var k=localStorage.getItem("tq-skin");if(k&&k!=="asil")document.documentElement.dataset.skin=k}catch(e){}</script>
+<script>/* الأسماء القديمة: الأصيل ← البترولي، المخطوطة ← العودي، الليل ← الفحمي */try{var k=localStorage.getItem("tq-skin"),o={asil:"petrol",makhtuta:"oud",layl:"coal"};k=o[k]||k;if(k&&k!=="petrol")document.documentElement.dataset.skin=k}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/UthmanicHafs.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: هادئ، وقور، كدفتر مراجعة في حلقة تحفيظ.
-   IDEA: صفحة مصحف مزخرفة: إطار ذهبي، نجمة ثُمانية (ربع الحزب) كعلامة.
-   PICTURE: شريط زخرفي هندسي متكرر مع نجمة كبيرة، والاختبار نفسه هو الصورة.
-   COLOUR and TYPE: أخضر مصحفي عميق + ذهبي + أبيض؛ Amiri Quran للآيات، Noto Kufi للعناوين، Plex Arabic للنص.
-   LAYOUT: رأس ملون، بطاقتا اختبار، لوحة الصدارة؛ عمود واحد للأسئلة. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a1a1b);--ink:light-dark(#14221f,#e9efe9);--mute:light-dark(#5b6a66,#9fb0aa);
---deep:#0f3d3e;--deep2:#0b2e2f;--gold:#c8a24a;--gold2:light-dark(#9a7a2c,#d9b862);
---card:light-dark(#f4f6f3,#122627);--line:light-dark(#dfe5df,#24403f);
---ok:light-dark(#1d7a4f,#4fc58b);--bad:light-dark(#b3372b,#ef7a6c);--okbg:light-dark(#e3f3ea,#143726);--badbg:light-dark(#f9e5e2,#3a1d1a);
---hd-ink:#f3efe2;--hd-head:#fff;--hd-sub:#d5dccf;--gold3:#e9d08a;--star-mid:#123f40;--star-ink:#f3e6bd;--on-gold:#1b1608;--today:light-dark(#fbf5e4,#2a2814);--pat-op:.13;
---f-head:"Noto Kufi Arabic";--f-body:"IBM Plex Sans Arabic";--r:12px}
-/* الثيم 2: المخطوطة — رقّ دافئ، حبر بني، عنابي وذهب قديم، عناوين Amiri */
-:root[data-skin=makhtuta]{--on-gold:#2a1a04;--bg:light-dark(#f7f0e1,#1c1611);--ink:light-dark(#2b1f14,#efe4d0);--mute:light-dark(#6e5d4a,#b9a78e);--deep:#8f5a12;--deep2:#6e430b;--gold:#e0a83a;--gold2:light-dark(#9a6411,#e8b85a);--card:light-dark(#fcf7ec,#2a2119);--line:light-dark(#e2d3b5,#47382a);--hd-ink:#f6e9d3;--hd-sub:#f3e2c2;--gold3:#f6d488;--star-mid:#7d4e0e;--star-ink:#f6e3b4;--today:light-dark(#f3e4c4,#3a2a17);--pat-op:.08;--f-head:"Amiri";--r:6px}
-:root[data-skin=makhtuta] h1,:root[data-skin=makhtuta] h2,:root[data-skin=makhtuta] h3,:root[data-skin=makhtuta] .brand b{font-weight:700;letter-spacing:0}
-:root[data-skin=makhtuta] .hero h1{font-size:clamp(36px,5.6vw,58px)}
-:root[data-skin=makhtuta] .card{border-width:1px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line)}
-/* الثيم 3: الليل — كحلي ليلي، فيروزي وفضي، داكن دائماً */
-:root[data-skin=layl]{color-scheme:dark;--bg:#0b1020;--ink:#e6eaf4;--mute:#9aa5bf;--deep:#16264a;--deep2:#0c1630;--gold:#5ec4c8;--gold2:#7fd6d9;--card:#131b31;--line:#26304d;--ok:#4fc58b;--bad:#ef7a6c;--okbg:#12302a;--badbg:#3a1d1a;--hd-ink:#dfe6f5;--hd-sub:#c2cde6;--gold3:#bfe9ea;--star-mid:#1a2b52;--star-ink:#e9f7f7;--on-gold:#062226;--today:#17233f;--pat-op:.1;--r:16px}
-:root[data-skin=layl] header{background:radial-gradient(120% 90% at 15% 0%,#22396b 0,var(--deep) 45%,var(--deep2) 100%)}
-:root[data-skin=layl] .btn.pri,:root[data-skin=layl] .tabs button.on{background:#2a4a86;border-color:#2a4a86}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* الزجاج الأندلسي: لونان لكل مظهر — الأساسي (bg, deep2, deep, g2) والثاني (goldd, gold, gold3).
+   لإضافة مظهر: سطر [data-skin] هنا، وزر في #themePop، ولون في M أسفل الصفحة. */
+:root{color-scheme:dark;
+--bg:#071f2d;--deep2:#082e42;--deep:#0d4560;--g2:#1b6b88;--gold3:#f3dc9c;--gold:#d9b25a;--goldd:#a97b2a;
+--goldl:var(--gold3);--gold2:var(--gold3);--ink:#f5f1e6;--mute:#c6cfd3;--line:rgba(255,255,255,.2);
+--card:rgba(255,255,255,.085);--field:rgba(0,0,0,.2);--ok:#86e3b4;--bad:#ffb0a3;--okbg:rgba(60,190,125,.2);--badbg:rgba(230,90,70,.2);
+--hd-ink:#f5f1e6;--hd-head:#fff;--hd-sub:#d3dadd;--star-ink:#fbf1d6;--on-gold:#1b1408;--today:color-mix(in srgb,var(--gold) 20%,transparent);
+--f-head:"Amiri";--f-body:"IBM Plex Sans Arabic";--r:14px}
+:root[data-skin=turq]{--bg:#04272b;--deep2:#06383c;--deep:#0a5559;--g2:#128583;--gold3:#f8d0ae;--gold:#d98f5c;--goldd:#a35a30}
+:root[data-skin=egg]{--bg:#1f0f25;--deep2:#2d1634;--deep:#45244d;--g2:#6e3d73;--gold3:#fadad2;--gold:#dfa798;--goldd:#a96a5e}
+:root[data-skin=oud]{--bg:#22130b;--deep2:#321c10;--deep:#4d2d1a;--g2:#7a4a2c}
+:root[data-skin=coal]{--bg:#121519;--deep2:#1b1f26;--deep:#2b313b;--g2:#4b5463;--gold3:#c4f1ea;--gold:#62c9bd;--goldd:#2c8d84}
+:root[data-skin=green]{--bg:#0a2325;--deep2:#0a2c2d;--deep:#0f3d3e;--g2:#1c5c5b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--f-body),system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.7 var(--f-body),system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--f-head),"IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
@@ -55,26 +48,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.ghost{background:transparent}
 .btn.danger{color:var(--bad);border-color:currentColor;background:transparent}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-input[type=text],input[type=number],select,textarea{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+input[type=text],input[type=number],select,textarea{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);width:100%}
 label.f{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
 .note{font-size:14px;color:var(--mute)}
 /* header */
-header{background:var(--deep);color:var(--hd-ink);position:relative;overflow:hidden}
+header{color:var(--hd-ink);position:relative;z-index:30}
 header .band{position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
 .brand svg{width:52px;height:52px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .brand b{font-family:var(--f-head);font-size:19px}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{color:var(--hd-ink);text-decoration:none;padding:8px 14px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;font-size:15px}
-nav a.on,nav a:hover{background:rgba(255,255,255,.1)}
-.pattern{position:absolute;inset:0;width:100%;height:100%;opacity:var(--pat-op);pointer-events:none}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(20px,4vw,40px)}
-.hero h1{font-size:clamp(32px,5vw,50px);color:var(--hd-head)}
-.hero p{color:var(--hd-sub);max-width:52ch;margin:14px 0 22px;font-size:17px}
 .namebox{display:flex;gap:8px;max-width:440px}
 .namebox input{background:rgba(255,255,255,.95);color:#14221f;border-color:transparent}
-.star{width:100%;max-width:300px;justify-self:center;aspect-ratio:1}
 .who{font-size:14px;color:var(--hd-sub);margin-top:10px}
 /* home cards */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -104,7 +89,7 @@ ol.lb li.me{background:var(--okbg)}
 /* quiz */
 .qwrap{max-width:760px;margin:0 auto}
 .qbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:15px;color:var(--mute)}
-.qbar b{color:var(--ink);font-family:"Noto Kufi Arabic"}
+.qbar b{color:var(--ink);font-family:var(--f-head)}
 .prog{height:8px;background:var(--card);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--deep));width:0;transition:width .35s}
 .qcard{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);position:relative}
@@ -113,7 +98,7 @@ ol.lb li.me{background:var(--okbg)}
 .qtext{font-size:clamp(19px,2.6vw,23px);font-weight:500;margin:8px 0 18px;line-height:1.65}
 .ayah{font-family:"Amiri Quran","Amiri",serif;font-size:clamp(22px,3.2vw,28px);line-height:2.1;display:block;margin-top:8px;font-weight:400}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px;line-height:1.6}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;font-size:17px;line-height:1.6}
 .opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:14px;margin-top:1px}
 .opt.q{font-family:"Amiri Quran","Amiri",serif;font-size:21px;line-height:2}
 .opt:hover:not(:disabled){border-color:var(--gold)}
@@ -122,18 +107,16 @@ ol.lb li.me{background:var(--okbg)}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .fb{margin-top:16px;font-weight:700}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
-details.src{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.src{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--field)}
 details.src summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--gold2);min-height:44px;display:flex;align-items:center}
 details.src div{padding:0 16px 14px;white-space:pre-wrap;line-height:1.9}
 .qnext{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
-.pop{font-family:"Noto Kufi Arabic";color:var(--ok)}
+.pop{font-family:var(--f-head);color:var(--ok)}
 /* result */
 .res{text-align:center}
-.res .big{font-family:"Noto Kufi Arabic";font-size:clamp(54px,10vw,88px);color:var(--deep);line-height:1}
-:root[data-theme=dark] .res .big{color:var(--gold)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .res .big{color:var(--gold)}}
+.res .big{font-family:var(--f-head);font-size:clamp(54px,10vw,88px);color:var(--deep);line-height:1}
 .stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:16px 0}
-.stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font-size:24px;color:var(--ink);font-family:"Noto Kufi Arabic"}
+.stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font-size:24px;color:var(--ink);font-family:var(--f-head)}
 .review{text-align:start;margin-top:26px;display:grid;gap:12px}
 .rv{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
 .rv p{margin:4px 0}
@@ -143,10 +126,10 @@ details.src div{padding:0 16px 14px;white-space:pre-wrap;line-height:1.9}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
 .panel h2{font-size:20px;margin-bottom:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:var(--field)}
 .drop.over{border-color:var(--gold)}
 .log{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.6em}
-.pq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;gap:4px}
+.pq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--field);display:grid;gap:4px}
 .pq .h{display:flex;justify-content:space-between;gap:10px;align-items:start}
 .pq ul{margin:0;padding-inline-start:20px}
 .pq li.c{color:var(--ok);font-weight:700}
@@ -158,14 +141,14 @@ table.bk th{font-size:14px;color:var(--mute);border-top:0;font-weight:500}
 table.bk td.n{text-align:end;white-space:nowrap}
 .banner{background:var(--badbg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.star{max-width:150px;order:-1;justify-self:start}.cards,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cards,.grid2{grid-template-columns:minmax(0,1fr)}}
 /* plans */
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--bg);min-height:40px;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--field);min-height:40px;cursor:pointer}
 .chip input{width:18px;height:18px;accent-color:var(--deep)}
 .pdays{gap:8px}
 .psum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.psum div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
-.psum b{display:block;font-size:18px;color:var(--ink);font-family:"Noto Kufi Arabic",inherit}
+.psum div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
+.psum b{display:block;font-size:18px;color:var(--ink);font-family:var(--f-head),inherit}
 .ptable-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 .ptable{width:100%;border-collapse:collapse;min-width:640px;font-size:14px}
 .ptable th{background:var(--card);color:var(--mute);font-weight:500;text-align:start;padding:10px 8px;white-space:nowrap}
@@ -176,7 +159,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .ptable tr.done td:not(.c){color:var(--ok)}
 .pchk{width:24px;height:24px;accent-color:var(--ok);cursor:pointer}
 .prate{width:auto;min-height:38px;padding:4px 8px}
-.cnt-btn{min-width:56px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:16px;cursor:pointer;color:inherit}
+.cnt-btn{min-width:56px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-weight:700;font-size:16px;cursor:pointer;color:inherit}
 .cnt-btn small{font-weight:400;color:var(--mute);font-size:11px}
 .cnt-btn.full{border-color:var(--ok);color:var(--ok)}
 .counter-ov{position:fixed;inset:0;z-index:100;background:var(--deep2);color:#fff;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
@@ -193,7 +176,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .counter-ov.full #cNum{color:#4fc58b}
 @media(max-width:700px){.psum{grid-template-columns:repeat(2,minmax(0,1fr))}.ptable{min-width:0;font-size:12.5px}.ptable th{white-space:normal;font-size:12px}.ptable th,.ptable td{padding:7px 3px}.ptable td small{font-size:10.5px}.cnt-btn{min-width:42px;font-size:14px;padding:0 2px}.cnt-btn small{display:block;line-height:1}.prate{padding:2px;min-height:36px;font-size:14px}.pchk{width:22px;height:22px}}
 /* account */
-.inp{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%;color:inherit}
+.inp{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);width:100%;color:inherit}
 .aform{display:flex;flex-direction:column;gap:12px}
 .aform h2{margin:0}
 .amsg{margin:4px 0 0;padding:10px 14px;border-radius:12px;font-size:15px}
@@ -210,19 +193,19 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .late{display:inline-block;margin-top:4px;font-size:12px;border-radius:99px;padding:1px 8px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad);white-space:nowrap}
 .msort{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .msort select{min-height:40px}
-.fold{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);margin-top:12px}
+.fold{border:1px solid var(--line);border-radius:var(--r);background:var(--field);margin-top:12px}
 .fold>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary::before{content:"◀";font-size:11px;color:var(--gold2);transition:transform .2s}
 .fold[open]>summary::before{transform:rotate(-90deg)}
 .fold>:not(summary){padding:0 14px 14px}
 .sect{font-size:20px;margin:28px 0 12px;padding-top:14px;border-top:2px solid var(--line)}
-.reqs.hot{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--bg))}
+.reqs.hot{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}
 .nbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:#c0392b;color:#fff;font-size:12px;font-weight:700;line-height:1;vertical-align:middle}
 .nbadge[hidden]{display:none}
-.panel.pend{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.panel.pend{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
 .panel.pend.no{border-color:var(--bad);background:var(--badbg)}
-.reqs{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;background:var(--bg)}
+.reqs{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;background:var(--field)}
 .reqs h3{margin:0 0 8px;font-size:17px}
 .reqs ul{list-style:none;margin:0;padding:0}
 .reqs li{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
@@ -230,13 +213,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .st{display:inline-block;white-space:nowrap;margin-top:4px;font-size:12px;border-radius:99px;padding:1px 8px;background:var(--today);border:1px solid var(--gold)}
 .st.rejected{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .linkbtn{background:none;border:0;padding:2px 4px;color:var(--gold2);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
-.rolebadge{font-size:13px;border-radius:99px;padding:4px 12px;background:var(--bg);border:1px solid var(--line)}
+.rolebadge{font-size:13px;border-radius:99px;padding:4px 12px;background:var(--field);border:1px solid var(--line)}
 .rolebadge.admin,.rolebadge.supervisor{background:var(--deep);color:#fff;border-color:var(--deep)}
 table.perm td,table.perm th{text-align:center;font-size:14px}
 table.perm td:first-child{text-align:start}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@keyframes rot{to{transform:rotate(45deg)}}
-.star .spin{transform-origin:150px 150px;animation:rot 2.4s ease-out both}
 .install{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .install .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
 .offline{background:var(--gold);color:var(--on-gold);text-align:center;font-size:14px;padding:6px 12px}
@@ -246,68 +227,212 @@ table.perm td:first-child{text-align:start}
 footer a{color:inherit}
 footer{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font-size:15px}
-.skins{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--hd-sub)}
-.skins button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--hd-ink);cursor:pointer;font-size:13px}
-.skins button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
-.skins i{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid}
 .foot-main{max-width:70ch}
+/* خط المصحف المطبوع: مجمع الملك فهد، انظر fonts/README.md */
+@font-face{font-family:"Mushaf";src:url(fonts/UthmanicHafs.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Mushaf";src:url(fonts/UthmanTN1.woff2) format("woff2");unicode-range:U+FD3E-FD3F;font-display:swap}
+.ayah,.opt.q{font-family:"Mushaf","Amiri Quran","Amiri",serif}
+.opt.q{font-size:24px}
+/* ===== الزجاج الأندلسي ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 620px at 22% 0,var(--g2),transparent 75%),radial-gradient(70% 60% at 100% 100%,color-mix(in srgb,var(--deep) 75%,transparent),transparent)}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1{font-family:var(--f-head),serif}
+option,optgroup{background:var(--deep2);color:var(--ink)}
+select,input[type=date]{color-scheme:dark}
+::placeholder{color:var(--mute);opacity:.85}
+.band{padding-block:clamp(18px,3vw,40px)}
+header .band{padding-block:14px 0}
+.brand svg{width:72px;height:72px}
+.brand span{display:block;line-height:1.2}
+.brand b{display:block;font-family:var(--f-head),serif;font-size:23px;line-height:1.5;color:var(--gold3);background:linear-gradient(100deg,var(--gold3),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand small{display:block;font-size:13px;color:var(--hd-sub)}
+@media(max-width:480px){.brand{gap:8px}.brand svg{width:62px;height:62px}.brand b{font-size:19px}.brand small{font-size:12.5px}.ib{min-width:44px;height:44px}.ib.tx{padding:0 13px}}
+@media(max-width:350px){.brand small{display:none}.brand svg{width:50px;height:50px}.brand b{font-size:17px}}
+.tools{display:flex;gap:8px;align-items:center;position:relative}
+.ib{display:inline-grid;place-items:center;min-width:46px;height:46px;border-radius:99px;border:1px solid rgba(255,255,255,.32);background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.07));color:var(--ink);cursor:pointer;text-decoration:none;font-size:15px;font-weight:500}
+.ib.tx{padding:0 18px}.ib:hover{border-color:var(--gold)}
+.ib:focus-visible,.gn a:focus-visible,.tp button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ib svg{width:25px;height:25px}
+.tp{position:absolute;z-index:40;top:56px;inset-inline-end:0;width:min(330px,calc(100vw - 32px));padding:16px;border-radius:24px;border:1px solid rgba(255,255,255,.34);background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.07)),color-mix(in srgb,var(--deep2) 84%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.tp h2{font-size:20px;margin-bottom:10px}
+.tp div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tp button{display:grid;justify-items:center;gap:6px;padding:10px 4px;border:1px solid transparent;border-radius:16px;background:none;color:var(--ink);cursor:pointer;font-size:13px;line-height:1.35}
+.tp button:hover{background:rgba(255,255,255,.08)}
+.tp button[aria-pressed=true]{border-color:var(--gold3);background:rgba(255,255,255,.12);font-weight:700}
+.tp i{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:linear-gradient(90deg,var(--b) 50%,var(--a) 50%)}
+.hero{display:grid;align-items:center;margin-top:10px}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.25;color:#fff}
+.hero p{color:var(--hd-sub);max-width:44ch;margin:12px 0 0;font-size:18px}
+.hero .hay{font-family:"Mushaf","Amiri Quran","Amiri",serif;color:var(--gold3);font-size:min(4.55cqw,30px);line-height:2;margin:0 0 6px;max-width:none;white-space:nowrap}
+/* الآية: سطر واحد يتسع بعرض العمود؛ وفي الجوال سطران متوازنان في الوسط */
+.hero>div:first-child{container-type:inline-size}
+.hero .hay small{display:block;font:14px/1.6 var(--f-body);color:var(--hd-sub)}
+.rtab{min-width:0}
+.hero .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .go a{text-decoration:none;display:inline-flex;align-items:center}
+.arch svg{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 36px rgba(0,0,0,.38))}
+.arch{position:relative}.arch .a3{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;cursor:grab;touch-action:pan-y}.arch .a3.grab{cursor:grabbing}
+.arch .a3{-webkit-mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
+.arch>svg{transition:opacity .7s}.arch.on3 .a3{opacity:1}.arch.on3>svg{opacity:0}
+.h3d{position:absolute;inset-inline:0;bottom:22px;margin:auto;width:fit-content;min-height:36px;padding:4px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:color-mix(in srgb,var(--deep2) 80%,transparent);color:var(--ink);font:inherit;font-size:13.500px;cursor:pointer;transition:opacity .5s}.h3d.bye,.h3d.gone{opacity:0;pointer-events:none}
+.lamp{animation:sway 7s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.motes circle{animation:mote 5s ease-in-out infinite}.motes circle:nth-child(2n){animation-delay:-2.2s}.motes circle:nth-child(3n){animation-delay:-3.6s}@keyframes mote{0%,100%{opacity:.15}50%{opacity:1}}
+.qnav{border-radius:16px;padding-inline:8px}
+/* الأزرار */
+.btn{border-radius:99px;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:var(--ink);font-weight:700}
+.btn:not(:disabled):hover{border-color:var(--gold)}.btn:active{transform:scale(.985)}
+.btn.pri,.btn.gold{background:linear-gradient(135deg,var(--gold3),var(--gold));border-color:var(--gold3);color:var(--on-gold)}
+.btn.danger{color:var(--bad);border-color:currentColor}
+/* الزجاج */
+.card,.panel,.qcard,ol.lb,.rv,.reqs,.pq{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.055));border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 34px rgba(0,0,0,.2)}
+.card,.panel,.qcard{border-radius:24px}
+.pq,.rv,.reqs{box-shadow:none}
+.card h2,.panel h2{font-size:25px}
+/* رأس البطاقة: شريط متدرج بلوني المظهر، بارتفاع الشكل والعنوان */
+.card .corner{width:56px;height:56px;top:8px;left:20px}
+.card:has(.corner) h2{min-height:72px;margin:-22px -22px 4px;padding:8px 22px;padding-inline-end:88px;display:flex;align-items:center;color:#fff;border-radius:23px 23px 0 0;border-bottom:1px solid var(--gold);background:linear-gradient(to left,var(--g2),var(--deep) 62%,color-mix(in srgb,var(--gold) 34%,var(--deep)))}
+.namebar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:16px}
+.namebar label{margin:0;font-size:16px;color:var(--ink)}.namebar input{flex:1 1 220px;max-width:360px;border-radius:99px;padding-inline:18px}
+.tabs{border-radius:99px}.tabs button{border-radius:99px;color:var(--ink)}
+.tabs button.on{background:var(--gold3);color:var(--on-gold);font-weight:700}
+.prog{height:14px;background:var(--field);border-color:var(--gold)}
+.prog i{border-radius:99px;background:linear-gradient(to left,var(--g2),var(--gold))}
+.qcard::before{display:none}
+.qtext{font:700 clamp(23px,3vw,28px)/1.75 var(--f-head),serif}
+.qtext .ayah{font-weight:400}
+.opt{border-width:1px;border-radius:20px;align-items:center;background:rgba(0,0,0,.13);color:var(--ink)}
+.opt .k,.rk{width:42px;height:42px;border:0;border-radius:0;margin:0;font-weight:700;font-size:15px;color:var(--on-gold);background:var(--gold);clip-path:polygon(50% 0,60.300% 13.700%,75% 6.700%,77.900% 22.100%,93.300% 25%,86.300% 39.700%,100% 50%,86.300% 60.300%,93.300% 75%,77.900% 77.900%,75% 93.300%,60.300% 86.300%,50% 100%,39.700% 86.300%,25% 93.300%,22.100% 77.900%,6.700% 75%,13.700% 60.300%,0 50%,13.700% 39.700%,6.700% 25%,22.100% 22.100%,25% 6.700%,39.700% 13.700%)}
+.opt.right .k{background:var(--ok)}.opt.wrong .k{background:var(--bad)}
+.rk{background:rgba(255,255,255,.2);color:var(--ink)}.rk.g1{background:var(--gold3)}
+ol.lb li{grid-template-columns:48px minmax(0,1fr) auto}
+.res .big{color:var(--gold3);font-family:var(--f-head),serif}
+.rolebadge.admin,.rolebadge.supervisor{background:var(--gold3);color:var(--on-gold);border-color:var(--gold3)}
+.chip input,.pchk{accent-color:var(--gold)}
+.ptable th{background:rgba(255,255,255,.08)}
+.nbadge{background:#d6402d}
+footer{border:0}footer .credit{font-size:18px}
+/* خريطة الالتزام */
+.hm{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px}
+.hm i{aspect-ratio:1;border-radius:7px;border:1px solid rgba(255,255,255,.26);display:block}
+.hm .off{border-style:dashed;opacity:.45}.hm .l1{background:color-mix(in srgb,var(--gold) 38%,transparent)}.hm .l2{background:var(--gold);border-color:var(--gold3)}
+.hm .td{outline:2px solid #fff;outline-offset:1px}
+.hk{display:flex;gap:6px 18px;flex-wrap:wrap;margin:12px 0 0}.hk span{display:inline-flex;align-items:center;gap:7px}.hk i{width:16px;aspect-ratio:1;border-radius:4px;border:1px solid rgba(255,255,255,.26)}
+/* العدّاد */
+.counter-ov{background:radial-gradient(80% 60% at 50% 45%,var(--g2),var(--deep2) 75%)}
+.ctap{border:0;position:relative}
+.ctap::before{content:"";position:absolute;width:min(80vw,56vh,430px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--gold3) calc(var(--p,0)*360deg),rgba(255,255,255,.16) 0);-webkit-mask:radial-gradient(closest-side,transparent 93%,#000 94%);mask:radial-gradient(closest-side,transparent 93%,#000 94%)}
+.ctap #cNum{font-family:var(--f-head),serif;font-size:clamp(84px,24vw,170px);color:var(--gold3)}
+/* القائمة الزجاجية */
+.gn{--n:4;--i:0;position:fixed;z-index:60;display:grid;grid-template-columns:repeat(var(--n),1fr);height:60px;padding:6px;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:460px;margin-inline:auto;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.1)),color-mix(in srgb,var(--deep2) 55%,transparent);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 8px 24px rgba(0,0,0,.34)}
+.gn:has(#navAdmin:not([hidden])){--n:5}
+.gn a{position:relative;z-index:1;display:grid;place-items:center;border-radius:99px;color:#fff}
+.gn svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gn .pill{position:absolute;inset-block:6px;inset-inline-start:6px;width:calc((100% - 12px)/var(--n));border-radius:99px;padding:1.8px;background:linear-gradient(135deg,var(--gold3),var(--gold),var(--goldd),var(--gold),var(--gold3));transform:translateX(calc(var(--i)*-100%));transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.gn .pill::before{content:"";display:block;height:100%;border-radius:inherit;background:linear-gradient(135deg,var(--g2),var(--deep))}
+.gn:not(:has(.on)) .pill{opacity:0}
+.gn:has([data-v=plan].on){--i:1}.gn:has([data-v=board].on){--i:2}.gn:has([data-v=account].on){--i:3}.gn:has([data-v=admin].on){--i:4}
+.gn .nbadge{position:absolute;top:2px;inset-inline-end:8px}
+/* أثناء الاختبار تختفي القائمة حتى لا يخرج الطالب بلمسة خاطئة */
+body:has([data-view=quiz]:not([hidden])) .gn{display:none}
+@media(min-width:900px){
+ body{padding-bottom:0;padding-inline-start:84px}
+ .gn{inset:50% 14px auto auto;transform:translateY(-50%);margin:0;grid-template-columns:none;grid-template-rows:repeat(var(--n),62px);width:64px;height:auto}
+ .gn .pill{inset:6px 6px auto;width:auto;height:62px;transform:translateY(calc(var(--i)*100%))}
+ .gn .nbadge{top:6px;inset-inline-end:2px}
+}
+@media(max-width:899px){
+ .hero{text-align:center}
+ .hero p{margin-inline:auto;font-size:17px}
+ 
+ .hero .hay{font-size:clamp(23px,4.4cqw,30px);white-space:normal;text-align:center;text-wrap:balance}.hero .go,.install{justify-content:center}
+}
+@media(max-width:700px){.hm{grid-template-columns:repeat(10,minmax(0,1fr))}.panel{padding:16px}}
+/* الرئيسية: المجسم ثابت يساراً والأقسام تمر يميناً؛ وفي الجوال تمر البطاقات فوقه */
+.arch{position:fixed;z-index:1;top:0;bottom:0;display:grid;place-items:center}
+body:not(.fest):has(#hero[hidden]) .arch{display:none}
+body:has(#hero:not([hidden])) :is(main,footer){position:relative;z-index:2}
+.home{pointer-events:none}.home .sc>*{pointer-events:auto}
+.sc{display:grid;align-content:center;gap:14px}
+.sc .card{transition:border-color .5s,box-shadow .5s}.sc.now .card{border-color:color-mix(in srgb,var(--gold) 75%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.32),0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
+#homeMsg{position:fixed;z-index:70;inset-inline:16px;bottom:calc(86px + env(safe-area-inset-bottom));width:fit-content;max-width:min(92vw,460px);margin:0 auto;padding:11px 20px;border-radius:18px;background:var(--deep2);border:1px solid var(--gold);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.4)}#homeMsg:empty{display:none}
+body:has(#hero:not([hidden])) header{pointer-events:none}header .top,.hero>div{pointer-events:auto}
+/* فهرس الأقسام: شريط زجاجي تحت المجسم، وفي الجوال فوق القائمة */
+.ix{position:fixed;z-index:45;display:flex;justify-content:center;gap:2px;padding:4px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.07)),color-mix(in srgb,var(--deep2) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);width:max-content}
+body:has(#hero[hidden]) .ix{display:none}
+.ix button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 13px;border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .3s}
+.ix i{width:9px;height:9px;flex:none;border:1.6px solid var(--gold3);transform:rotate(45deg);transition:.3s}.ix .on i{background:var(--on-gold);border-color:var(--on-gold)}
+.ix .on{background:var(--gold3);color:var(--on-gold);font-weight:700}.ix button:not(.on):hover{background:rgba(255,255,255,.12)}
+.ix button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:1279px){.ix button:not(.on) span{display:none}.ix button:not(.on){padding:0;min-width:38px}}
+@media(min-width:900px){.ix{--w:min(1320px,100vw - 84px);bottom:18px;left:calc((100vw - 84px - var(--w))/2 + var(--w)/4);transform:translateX(-50%)}.arch .h3d{bottom:84px}}
+@media(max-width:899px){.ix{inset-inline:0;margin:auto;bottom:calc(78px + env(safe-area-inset-bottom))}.ix button{min-height:38px}.ix button:not(.on){min-width:36px}body:has(#hero:not([hidden])){padding-bottom:calc(136px + env(safe-area-inset-bottom))}#homeMsg{bottom:calc(132px + env(safe-area-inset-bottom))}}
+/* وِرد اليوم للعضو */
+.hero>.member>h1,.hero>.member>p:not(.hay){display:none}
+.mine-today h1{margin-bottom:12px}
+.wd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-top:10px;border-radius:20px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);text-align:start}
+.wd>div{flex:1 1 200px}.wd b{display:block;font-size:17px}.wd span{font-size:14px;color:var(--hd-sub)}.wd.ok{border-color:var(--ok);background:var(--okbg)}
+.wd .chip{min-height:44px}.hero .mine-today p{margin-top:12px}.lampline{color:var(--gold3)!important}
+/* احتفال النتيجة */
+body.fest .arch{display:grid}body.fest .arch .h3d{display:none}
+@media(min-width:900px){body.fest [data-view=result]{padding-inline-end:calc(50vw - 20px)}body.fest [data-view=result],body.fest header{position:relative;z-index:2}}
+@media(max-width:899px){body.fest [data-view=result]{position:relative;z-index:2;padding-top:calc(50vh - 60px)}body.fest [data-view=result] .qwrap{padding:18px 14px;border-radius:24px;border:1px solid rgba(255,255,255,.2);background:color-mix(in srgb,var(--deep2) 90%,transparent)}}
+@media(min-width:900px){
+ .arch{--w:min(1320px,100vw - 84px);width:calc(var(--w)*.5);left:calc((100vw - 84px - var(--w))/2)}
+ .arch>svg{max-width:min(440px,86%);max-height:80vh}
+ body:has(#hero:not([hidden])) header .band{max-width:1320px;padding-inline:36px}
+ .hero{width:calc(50% - 6px);min-height:calc(100vh - 130px);margin:0}
+ .home{max-width:1320px;padding:0 36px}.home .sc{width:calc(50% - 6px);min-height:88vh}
+ body:has(#hero:not([hidden])) footer{max-width:1320px;padding-inline:36px calc(50% + 30px)}
+ .hero h1{font-size:clamp(38px,4.6vw,64px)}
+}
+@media(max-width:899px){
+ .arch{inset-inline:0;bottom:auto;top:76px;height:calc(50vh - 40px);height:calc(50svh - 40px)}
+ .arch>svg{width:auto;height:92%}
+ .arch .a3{-webkit-mask:linear-gradient(transparent,#000 6% 86%,transparent);mask:linear-gradient(transparent,#000 6% 86%,transparent)}
+ .h3d{bottom:4px}
+ .hero{padding-top:calc(50vh - 46px);padding-top:calc(50svh - 46px);margin:0}
+ .hero>div,.sc .card,.sc #homeBoard,.sc .namebar{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04)),color-mix(in srgb,var(--deep2) 88%,transparent)}
+ .hero>div,.sc #homeBoard{padding:14px 16px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.2)}
+ .sc .namebar{margin:0;padding:10px 14px;border-radius:20px}.sc{padding-top:46vh;padding-top:46svh;gap:10px}
+}
+@media print{body::before,.gn{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="offline" id="offline" hidden>أنت غير متصل بالإنترنت — يمكنك الاختبار، وتُرسل نتيجتك تلقائياً عند عودة الاتصال.</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <symbol id="rub" viewBox="-50 -50 100 100"><rect x="-32" y="-32" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4"/><rect x="-32" y="-32" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(45)"/><circle r="12" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
-  <pattern id="pat" width="80" height="80" patternUnits="userSpaceOnUse"><use href="#rub" x="0" y="0" width="80" height="80" style="color:var(--gold)"/><use href="#rub" x="-40" y="-40" width="80" height="80" style="color:var(--gold)"/><use href="#rub" x="40" y="40" width="80" height="80" style="color:var(--gold)"/><use href="#rub" x="40" y="-40" width="80" height="80" style="color:var(--gold)"/><use href="#rub" x="-40" y="40" width="80" height="80" style="color:var(--gold)"/></pattern>
- </defs>
+ <defs><symbol id="qaws" viewBox="-50 -50 100 100"><g fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path style="fill:var(--gold);stroke:var(--gold3)" d="M-33 42V-9C-33 -28.4 -13.9 -28.4 0 -46C13.9 -28.4 33 -28.4 33 -9V42Z"></path><path style="fill:var(--deep2);stroke:var(--gold3)" d="M-24 42V-0.3C-24 -16.4 -10.1 -16.4 0 -31C10.1 -16.4 24 -16.4 24 -0.3V42Z"></path><path style="stroke:var(--gold);stroke-width:4" d="M-40 45H40"></path><g transform="translate(0 12)"><path style="fill:var(--gold);stroke:var(--gold3)" d="M0 -14L4.1 -9.9L9.9 -9.9L9.9 -4.1L14 0L9.9 4.1L9.9 9.9L4.1 9.9L0 14L-4.1 9.9L-9.9 9.9L-9.9 4.1L-14 0L-9.9 -4.1L-9.9 -9.9L-4.1 -9.9Z"></path></g></g></symbol></defs>
 </svg>
 
 <header>
- <svg class="pattern" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pat)"/></svg>
  <div class="band wrap">
   <div class="top">
-   <div class="brand"><svg class="logo" viewBox="56 56 400 400" aria-hidden="true"><g transform="translate(256 256) scale(1) translate(-256 -256)"><rect x="130" y="130" width="252" height="252" rx="6" style="fill:var(--deep2)" fill-opacity=".4" transform="rotate(0 256 256)"/><rect x="130" y="130" width="252" height="252" rx="6" style="fill:var(--deep2)" fill-opacity=".4" transform="rotate(45 256 256)"/><rect x="130" y="130" width="252" height="252" rx="6" fill="none" style="stroke:var(--gold)" stroke-width="11" stroke-linejoin="round" transform="rotate(0 256 256)"/><rect x="130" y="130" width="252" height="252" rx="6" fill="none" style="stroke:var(--gold)" stroke-width="11" stroke-linejoin="round" transform="rotate(45 256 256)"/><circle cx="256" cy="256" r="150" fill="none" style="stroke:var(--gold3)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/><g style="stroke:var(--gold)" stroke-width="17" stroke-linecap="round"><line x1="200" y1="276" x2="306" y2="352"/><line x1="312" y1="276" x2="206" y2="352"/></g><g style="stroke:var(--gold)" stroke-width="12" stroke-linecap="round"><line x1="190" y1="356" x2="222" y2="356"/><line x1="290" y1="356" x2="322" y2="356"/></g><path style="fill:var(--star-ink);stroke:var(--gold)" d="M256 214 C226 196 186 192 150 200 L150 292 C186 284 226 288 256 306 Z" stroke-width="7" stroke-linejoin="round"/><path style="fill:var(--star-ink);stroke:var(--gold)" d="M256 214 C286 196 326 192 362 200 L362 292 C326 284 286 288 256 306 Z" stroke-width="7" stroke-linejoin="round"/><line x1="256" y1="214" x2="256" y2="306" style="stroke:var(--gold)" stroke-width="6"/><path d="M170 220 C196 214 222 216 242 224 M342 220 C316 214 290 216 270 224 M170 238 C196 232 222 234 242 242 M342 238 C316 232 290 234 270 242 M170 256 C196 250 222 252 242 260 M342 256 C316 250 290 252 270 260 M170 274 C196 268 222 270 242 278 M342 274 C316 268 290 270 270 278" fill="none" style="stroke:var(--deep)" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><g transform="translate(256 166)"><rect x="-11" y="-11" width="22" height="22" style="fill:var(--gold3)"/><rect x="-11" y="-11" width="22" height="22" style="fill:var(--gold3)" transform="rotate(45)"/></g></g></svg><b>مراجعة التفسير</b></div>
-   <nav id="nav">
-    <a href="#home" data-v="home">الرئيسية</a>
-    <a href="#board" data-v="board">لوحة الصدارة</a>
-    <a href="#account" data-v="account" id="navAccount">حسابي</a>
-    <a href="#admin" data-v="admin" id="navAdmin" hidden>الإدارة</a>
-   </nav>
+   <div class="brand"><svg class="logo" viewBox="-52 -52 104 104" aria-hidden="true"><defs><linearGradient id="lg-g" x2="1" y2="1"><stop style="stop-color:var(--gold3)"></stop><stop offset=".55" style="stop-color:var(--gold)"></stop><stop offset="1" style="stop-color:var(--gold3)"></stop></linearGradient><linearGradient id="lg-d" x2="0" y2="1"><stop style="stop-color:var(--deep)"></stop><stop offset="1" style="stop-color:var(--deep2)"></stop></linearGradient></defs><path d="M-39 46V-9.7C-39 -30.8 -16.4 -30.8 0 -50C16.4 -30.8 39 -30.8 39 -9.7V46Z" fill="url(#lg-d)" stroke="url(#lg-g)" stroke-width="5" stroke-linejoin="round"></path><path d="M-46 47H46" stroke="url(#lg-g)" stroke-width="6" stroke-linecap="round"></path><g transform="translate(0 5) scale(0.8)" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 14L17 40M24 14L-17 40" fill="none" stroke="url(#lg-g)" stroke-width="6.5"></path><path d="M-26 41H-11M11 41H26" fill="none" style="stroke:var(--gold)" stroke-width="5"></path><path d="M0 -8C-9 -17 -24 -17 -35 -13V14C-24 10 -9 10 0 19C9 10 24 10 35 14V-13C24 -17 9 -17 0 -8Z" style="fill:var(--star-ink);stroke:var(--gold)" stroke-width="3.6"></path><path d="M0 -7V18" fill="none" style="stroke:var(--gold)" stroke-width="3.4"></path><path d="M-28 -6C-21 -8 -13 -7 -7 -2M28 -6C21 -8 13 -7 7 -2M-28 1.500C-21 -.5 -13 .5 -7 5.500M28 1.500C21 -.5 13 .5 7 5.500" fill="none" style="stroke:var(--deep)" stroke-opacity=".6" stroke-width="2.6"></path></g></svg><span><b>مراجعة التفسير</b><small>فهم وحفظ ومراجعة</small></span></div>
+   <div class="tools">
+    <button type="button" class="ib" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="تغيير ألوان الموقع" title="تغيير الألوان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a9.500 9.500 0 1 0 0 19c1.700 0 2.300-1.200 1.900-2.400-.5-1.500.4-2.900 2-2.900h2.100c2 0 3.500-1.500 3.500-3.700C21.500 6.700 17.200 2.500 12 2.500z" fill="none" stroke="currentColor" stroke-width="1.700"/><g fill="var(--gold3)"><circle cx="7.300" cy="12.300" r="1.600"/><circle cx="9.300" cy="7.700" r="1.600"/><circle cx="14.300" cy="6.900" r="1.600"/><circle cx="17.800" cy="10.500" r="1.600"/></g></svg></button>
+    <a class="ib tx" href="#account" id="topAccount">حسابي</a>
+    <div class="tp" id="themePop" hidden><h2>ألوان الموقع</h2><div role="group" aria-label="ألوان الموقع"><button type="button" data-skin="petrol"><i style="--a:#0d4560;--b:#d9b25a"></i>بترولي وذهبي</button><button type="button" data-skin="turq"><i style="--a:#0a5559;--b:#d98f5c"></i>فيروزي ونحاسي</button><button type="button" data-skin="egg"><i style="--a:#45244d;--b:#dfa798"></i>باذنجاني ووردي</button><button type="button" data-skin="oud"><i style="--a:#4d2d1a;--b:#d9b25a"></i>عودي وذهبي</button><button type="button" data-skin="coal"><i style="--a:#2b313b;--b:#62c9bd"></i>فحمي وفيروزي</button><button type="button" data-skin="green"><i style="--a:#0f3d3e;--b:#d9b25a"></i>أخضر وذهبي</button></div></div>
+   </div>
   </div>
-  <div class="skins" role="group" aria-label="مظهر الموقع"><span>المظهر:</span>
-  <button type="button" data-skin="asil"><i style="background:#0f3d3e;border-color:#c8a24a"></i>الأصيل</button>
-  <button type="button" data-skin="makhtuta"><i style="background:#f7f0e1;border-color:#c0821c"></i>المخطوطة</button>
-  <button type="button" data-skin="layl"><i style="background:#0c1630;border-color:#5ec4c8"></i>الليل</button>
- </div>
-  <div class="hero" id="hero">
+  <div class="hero" id="hero" data-shot="full">
    <div>
+    <p class="hay">﴿كِتَٰبٌ أَنزَلۡنَٰهُ إِلَيۡكَ مُبَٰرَكٞ لِّيَدَّبَّرُوٓاْ ءَايَٰتِهِۦ وَلِيَتَذَكَّرَ أُوْلُواْ ٱلۡأَلۡبَٰبِ ٢٩﴾ <small>سورة ص</small></p>
     <h1>راجع التفسير واختبر حفظك</h1>
-    <p>من 10 إلى 50 سؤالاً في كل اختبار حسب اختيارك، ثلاثة خيارات لكل سؤال، ومع كل سؤال مصدر المعلومة كاملاً. اجمع النقاط ونافس على قائمة العشرة الأوائل.</p>
-    <label class="f" for="name" style="color:var(--hd-sub)">اسمك في المسابقة</label>
-    <div class="namebox"><input type="text" id="name" maxlength="40" placeholder="اكتب اسمك (اختياري)" autocomplete="nickname"></div>
+    <p>اختبارات في التفسير والحفظ مع مصدر كل معلومة، وخطة يومية للحفظ والمراجعة. اجمع النقاط ونافس على قائمة العشرة الأوائل.</p>
+    <div class="go"><button type="button" class="btn pri" data-jump="quizCards">ابدأ اختباراً</button><a class="btn" href="#plan">خطتي اليومية</a></div>
     <div class="install"><button class="btn" id="installBtn" hidden>ثبّت التطبيق على جهازك</button><span class="who" id="iosHint" hidden>للتثبيت على آيفون: زر المشاركة ← «إضافة إلى الشاشة الرئيسية»</span></div>
    </div>
-   <svg class="star" viewBox="0 0 300 300" aria-hidden="true">
-    <defs><radialGradient id="glow"><stop offset="0" style="stop-color:var(--gold3)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--gold3)" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="150" cy="150" r="148" fill="url(#glow)"/>
-    <g class="spin">
-     <rect x="62" y="62" width="176" height="176" style="fill:var(--deep2);stroke:var(--gold)" stroke-width="5"/>
-     <rect x="62" y="62" width="176" height="176" style="fill:var(--deep2);stroke:var(--gold)" stroke-width="5" transform="rotate(45 150 150)"/>
-     <rect x="62" y="62" width="176" height="176" style="stroke:var(--gold)" fill="none" stroke-width="5"/>
-    </g>
-    <circle cx="150" cy="150" r="70" style="fill:var(--star-mid);stroke:var(--gold3)" stroke-width="3"/>
-    <circle cx="150" cy="150" r="60" style="stroke:var(--gold)" fill="none" stroke-width="1.5" stroke-dasharray="3 5"/>
-    <text x="150" y="168" text-anchor="middle" font-family="Amiri Quran, Amiri, serif" font-size="50" style="fill:var(--star-ink)">ق</text>
-   </svg>
   </div>
  </div>
 </header>
 
 <main>
- <section data-view="home" class="band wrap">
-  <div class="cards">
+ <section data-view="home" class="band wrap home">
+  <div class="sc" data-shot="tafsir" id=quizCards>
+  <div class="namebar"><label class="f" for="name">اسمك في المسابقة</label><input type="text" id="name" maxlength="40" placeholder="اكتب اسمك (اختياري)" autocomplete="nickname"></div>
    <div class="card">
-    <svg class="corner" viewBox="-50 -50 100 100"><use href="#rub"/></svg>
+    <svg class="corner" aria-hidden="true"><use href="#qaws"/></svg>
     <h2>اختبار التفسير</h2>
     <div>أسئلة مستخرجة من ملفات التفسير، ومع كل سؤال المعلومة التي بُني عليها.</div>
     <div class="cnt" id="bankCount">جارٍ تحميل بنك الأسئلة…</div>
@@ -317,8 +442,10 @@ footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font
      <button class="btn pri" id="startT">ابدأ الاختبار</button>
     </div>
    </div>
+  </div>
+  <div class="sc" data-shot="hifz">
    <div class="card">
-    <svg class="corner" viewBox="-50 -50 100 100"><use href="#rub"/></svg>
+    <svg class="corner" aria-hidden="true"><use href="#qaws"/></svg>
     <h2>اختبار الحفظ</h2>
     <div>أكمِل الآية التالية، أو حدّد الآية السابقة، أو اسم السورة.</div>
     <div class="cnt">جميع أجزاء القرآن الكريم: جزء واحد، أو من جزء إلى جزء، أو من سورة إلى سورة</div>
@@ -332,24 +459,26 @@ footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font
     </div>
    </div>
   </div>
-  <div class="cards" style="margin-top:16px">
+  <div class="sc" data-shot="plan">
    <div class="card">
-    <svg class="corner" viewBox="-50 -50 100 100"><use href="#rub"/></svg>
+    <svg class="corner" aria-hidden="true"><use href="#qaws"/></svg>
     <h2>خطة الحفظ</h2>
     <div>قسّم المصحف أو جزءاً منه على أيامك، وتابع وِردك اليومي بالتكرار والتنفيذ والتقييم.</div>
     <div class="cnt" id="home-hifz"></div>
     <div class="actions"><a class="btn pri" href="#plan" data-goplan="hifz" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">افتح خطة الحفظ</a></div>
    </div>
+  </div>
+  <div class="sc" data-shot="review">
    <div class="card">
-    <svg class="corner" viewBox="-50 -50 100 100"><use href="#rub"/></svg>
+    <svg class="corner" aria-hidden="true"><use href="#qaws"/></svg>
     <h2>خطة المراجعة</h2>
     <div>وزّع مراجعة محفوظك على أيام الأسبوع أو الشهر، وسجّل ما أنجزته يوماً بيوم.</div>
     <div class="cnt" id="home-review"></div>
     <div class="actions"><a class="btn pri" href="#plan" data-goplan="review" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">افتح خطة المراجعة</a></div>
    </div>
   </div>
-  <p class="note" id="homeMsg" style="margin-top:14px"></p>
-  <div style="margin-top:28px" id="homeBoard"></div>
+  <div class="sc" data-shot="board"><div id="homeBoard"></div></div>
+  <p id="homeMsg" role="status"></p>
  </section>
 
  <section data-view="board" class="band wrap" hidden><div id="fullBoard"></div></section>
@@ -358,11 +487,6 @@ footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font
 
  <section data-view="account" class="band wrap" hidden><div id="accountRoot" style="max-width:640px;margin-inline:auto"></div></section>
 
- <div class="counter-ov" id="counterOv" hidden role="dialog" aria-modal="true" aria-label="عداد التكرار">
-  <div class="cbar"><span id="cTitle"></span><button class="btn" type="button" id="cClose">تصغير ✕</button></div>
-  <button type="button" class="ctap" id="cTap" aria-label="اضغط لزيادة العداد"><span id="cNum">0</span><small id="cTarget"></small><em>اضغط في أي مكان للعدّ</em></button>
-  <div class="cbar"><button class="btn" type="button" id="cMinus">− 1</button><button class="btn danger" type="button" id="cReset">تصفير</button></div>
- </div>
 
  <section data-view="quiz" class="band" hidden>
   <div class="qwrap">
@@ -463,6 +587,31 @@ footer .credit{font-family:var(--f-head);color:var(--gold2);font-weight:700;font
   </div>
  </section>
 </main>
+ <div class="counter-ov" id="counterOv" hidden role="dialog" aria-modal="true" aria-label="عداد التكرار">
+  <div class="cbar"><span id="cTitle"></span><button class="btn" type="button" id="cClose">تصغير ✕</button></div>
+  <button type="button" class="ctap" id="cTap" aria-label="اضغط لزيادة العداد"><span id="cNum">0</span><small id="cTarget"></small><em>اضغط في أي مكان للعدّ</em></button>
+  <div class="cbar"><button class="btn" type="button" id="cMinus">− 1</button><button class="btn danger" type="button" id="cReset">تصفير</button></div>
+ </div>
+<div class="arch"><svg viewBox="0 70 480 530" aria-hidden="true"><defs>
+<linearGradient id="ksg" x2="1" y2="1"><stop style="stop-color:var(--goldl)"/><stop offset=".45" style="stop-color:var(--goldd)"/><stop offset=".7" style="stop-color:var(--goldl)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient>
+<linearGradient id="ksv1" x2="0" y2="1"><stop style="stop-color:var(--goldl)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient>
+<linearGradient id="ksv2" x2="0" y2="1"><stop style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--deep)"/></linearGradient>
+<linearGradient id="ksc" x2="1"><stop style="stop-color:var(--goldd)"/><stop offset=".3" style="stop-color:var(--goldl)"/><stop offset=".62" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--goldd)"/></linearGradient>
+<linearGradient id="ksm" x2="1"><stop style="stop-color:var(--deep2)"/><stop offset=".32" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--deep2)"/></linearGradient>
+<radialGradient id="ksn" gradientUnits="userSpaceOnUse" cx="240" cy="400" r="250"><stop style="stop-color:var(--gold)" stop-opacity=".62"/><stop offset=".4" style="stop-color:var(--gold)" stop-opacity=".2"/><stop offset="1" style="stop-color:var(--gold)" stop-opacity="0"/></radialGradient>
+<radialGradient id="ksl"><stop stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".25" style="stop-color:var(--goldl)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--gold)" stop-opacity="0"/></radialGradient>
+<linearGradient id="ksr" x2="0" y2="1"><stop style="stop-color:var(--goldl)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--goldl)" stop-opacity="0"/></linearGradient>
+<linearGradient id="ksp1" x2="1"><stop stop-color="#e3d2a6"/><stop offset=".25" stop-color="#fffaf0"/><stop offset=".8" stop-color="#fdf3dc"/><stop offset="1" stop-color="#c9b27c"/></linearGradient>
+<linearGradient id="ksp2" x1="1" x2="0"><stop stop-color="#e3d2a6"/><stop offset=".25" stop-color="#fffaf0"/><stop offset=".8" stop-color="#fdf3dc"/><stop offset="1" stop-color="#c9b27c"/></linearGradient>
+<pattern id="ksw" width="22" height="22" patternUnits="userSpaceOnUse" x="240" y="0"><path d="M22 11L18.8 14.2L18.8 18.8L14.2 18.8L11 22L7.8 18.8L3.2 18.8L3.2 14.2L0 11L3.2 7.8L3.2 3.2L7.8 3.2L11 0L14.2 3.2L18.8 3.2L18.8 7.8Z" fill="none" stroke="var(--goldl)" stroke-width=".7"/><circle cx="11" cy="11" r="3" fill="none" stroke="var(--goldl)" stroke-width=".7"/></pattern>
+<clipPath id="kso"><path d="M125 344L125 338.4L125.2 332.7L125.4 327L125.7 321.4L126.2 315.8L126.7 310.1L127.4 304.5L128.2 298.9L129.2 293.3L130.3 287.8L131.6 282.3L133 276.8L134.7 271.4L136.5 266L138.6 260.7L140.8 255.6L143.3 250.5L146 245.5L148.9 240.7L152.1 236L155.5 231.5L159.1 227.1L162.9 222.9L166.9 218.9L171.1 215.1L175.4 211.4L179.8 207.9L184.4 204.5L189 201.2L193.7 198.1L198.4 195L203.2 191.9L207.9 188.8L212.7 185.8L217.4 182.7L222.1 179.5L226.8 176.3L231.3 172.9L235.7 169.4L240 165.7L244.3 169.4L248.7 172.9L253.2 176.3L257.9 179.5L262.6 182.7L267.3 185.8L272.1 188.8L276.8 191.9L281.6 195L286.3 198.1L291 201.2L295.6 204.5L300.2 207.9L304.6 211.4L308.9 215.1L313.1 218.9L317.1 222.9L320.9 227.1L324.5 231.5L327.9 236L331.1 240.7L334 245.5L336.7 250.5L339.2 255.6L341.4 260.7L343.5 266L345.3 271.4L347 276.8L348.4 282.3L349.7 287.8L350.8 293.3L351.8 298.9L352.6 304.5L353.3 310.1L353.8 315.8L354.3 321.4L354.6 327L354.8 332.7L355 338.4L355 344L355 352L359 352L359 566L121 566L121 352L125 352Z"/></clipPath><clipPath id="ksb"><rect width="480" height="346"/></clipPath></defs><path d="M64 343.9L64.1 335.5L64.3 327.2L64.8 318.8L65.4 310.5L66.3 302.1L67.3 293.8L68.6 285.6L70.2 277.4L72 269.2L74.1 261.1L76.5 253.1L79.2 245.2L82.2 237.4L85.6 229.7L89.2 222.2L93.3 214.9L97.6 207.7L102.3 200.8L107.3 194.1L112.6 187.6L118.2 181.4L124.1 175.5L130.2 169.8L136.6 164.4L143.1 159.2L149.8 154.2L156.7 149.4L163.7 144.8L170.7 140.2L177.7 135.7L184.7 131.2L191.6 126.4L198.2 121.2L204.3 115.5L210.2 109.6L216.2 103.7L222.1 97.9L228.1 92L234 86.1L240 80.2L246 86.1L251.9 92L257.9 97.9L263.8 103.7L269.8 109.6L275.7 115.5L281.8 121.2L288.4 126.4L295.3 131.2L302.3 135.7L309.3 140.2L316.3 144.8L323.3 149.4L330.2 154.2L336.9 159.2L343.4 164.4L349.8 169.8L355.9 175.5L361.8 181.4L367.4 187.6L372.7 194.1L377.7 200.8L382.4 207.7L386.7 214.9L390.8 222.2L394.4 229.7L397.8 237.4L400.8 245.2L403.5 253.1L405.9 261.1L408 269.2L409.8 277.4L411.4 285.6L412.7 293.8L413.7 302.1L414.6 310.5L415.2 318.8L415.7 327.2L415.9 335.5L416 343.9L416 566L64 566Z" fill="var(--deep2)"/><g clip-path="url(#kso)"><rect width="480" height="640" fill="var(--bg)"/><rect width="480" height="640" fill="url(#ksw)" opacity=".13"/><rect width="480" height="640" fill="url(#ksn)"/><g class="L-rays"><path d="M240 229.7L-116 608.7L-71.5 646Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L-44.7 664.8L5.5 693.8Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L35.2 707.6L89.7 727.5Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L121.3 735.9L178.4 746Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L211 748.9L269 748.9Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L301.6 746L358.7 735.9Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L390.3 727.5L444.8 707.6Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L474.5 693.8L524.7 664.8Z" fill="url(#ksr)" opacity=".5"/><path d="M240 229.7L551.5 646L596 608.7Z" fill="url(#ksr)" opacity=".5"/></g><g class="L-sham" fill="none" stroke="var(--goldl)" opacity=".62"><path d="M332 392L317.6 407.4L325 427.2L305.8 436L305.1 457.1L284 457.8L275.2 477L255.4 469.6L240 484L224.6 469.6L204.8 477L196 457.8L174.9 457.1L174.2 436L155 427.2L162.4 407.4L148 392L162.4 376.6L155 356.8L174.2 348L174.9 326.9L196 326.2L204.8 307L224.6 314.4L240 300L255.4 314.4L275.2 307L284 326.2L305.1 326.9L305.8 348L325 356.8L317.6 376.6Z" stroke-width="1.4"/><path d="M320 392L296.5 415.4L296.6 448.6L263.4 448.5L240 472L216.6 448.5L183.4 448.6L183.5 415.4L160 392L183.5 368.6L183.4 335.4L216.6 335.5L240 312L263.4 335.5L296.6 335.4L296.5 368.6Z" stroke-width="1.8"/><path d="M313.9 422.6L283.3 435.3L270.6 465.9L240 453.2L209.4 465.9L196.7 435.3L166.1 422.6L178.8 392L166.1 361.4L196.7 348.7L209.4 318.1L240 330.8L270.6 318.1L283.3 348.7L313.9 361.4L301.2 392Z" stroke-width="1"/><path d="M298 392L285.5 401.1L293.6 414.2L278.6 417.8L281 433L265.8 430.6L262.2 445.6L249.1 437.5L240 450L230.9 437.5L217.8 445.6L214.2 430.6L199 433L201.4 417.8L186.4 414.2L194.5 401.1L182 392L194.5 382.9L186.4 369.8L201.4 366.2L199 351L214.2 353.4L217.8 338.4L230.9 346.5L240 334L249.1 346.5L262.2 338.4L265.8 353.4L281 351L278.6 366.2L293.6 369.8L285.5 382.9Z" stroke-width="1"/><path d="M280 392L268.3 403.7L268.3 420.3L251.7 420.3L240 432L228.3 420.3L211.7 420.3L211.7 403.7L200 392L211.7 380.3L211.7 363.7L228.3 363.7L240 352L251.7 363.7L268.3 363.7L268.3 380.3Z" stroke-width="1.4"/><circle cx="240" cy="392" r="97" stroke-width="1" stroke-dasharray="1 6" stroke-linecap="round"/></g><path d="M0 536H480V640H0Z" fill="var(--deep2)"/><path d="M0 536H480" stroke="var(--gold)" stroke-width="1.2"/><path d="M84 536L-120 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M110 536L-60 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M136 536L0 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M162 536L60 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M188 536L120 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M214 536L180 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M240 536L240 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M266 536L300 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M292 536L360 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M318 536L420 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M344 536L480 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M370 536L540 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M396 536L600 566" stroke="var(--gold)" stroke-width=".7" opacity=".6"/><path d="M0 548H480" stroke="var(--gold)" stroke-width=".6" opacity=".6"/><ellipse cx="240" cy="546" rx="104" ry="13" fill="url(#ksl)" opacity=".5"/></g><g clip-path="url(#ksb)"><path d="M118 344L118.7 322.3L77 315.5L76 343.9Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M118.7 322.3L120.9 300.7L80.5 287.2L77 315.5Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M106.1 304.8L104.2 306.7L104.2 309.4L101.5 309.4L99.6 311.3L97.7 309.4L95 309.4L95 306.7L93.1 304.8L95 302.9L95 300.2L97.7 300.2L99.6 298.3L101.5 300.2L104.2 300.2L104.2 302.9Z" fill="var(--gold)"/><path d="M120.9 300.7L125.1 279.5L87.1 259.5L80.5 287.2Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M125.1 279.5L131.8 258.9L97.3 233L87.1 259.5Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M117.7 256.2L115.8 258.1L115.8 260.8L113.1 260.8L111.2 262.7L109.3 260.8L106.6 260.8L106.6 258.1L104.7 256.2L106.6 254.3L106.6 251.6L109.3 251.6L111.2 249.7L113.1 251.6L115.8 251.6L115.8 254.3Z" fill="var(--gold)"/><path d="M131.8 258.9L141.4 239.5L111.6 208.4L97.3 233Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M141.4 239.5L154.3 222L129.9 186.6L111.6 208.4Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M142.2 213L140.3 214.9L140.3 217.6L137.6 217.6L135.7 219.5L133.8 217.6L131.1 217.6L131.1 214.9L129.2 213L131.1 211.1L131.1 208.4L133.8 208.4L135.7 206.5L137.6 208.4L140.3 208.4L140.3 211.1Z" fill="var(--gold)"/><path d="M154.3 222L169.8 206.9L151.4 168L129.9 186.6Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M169.8 206.9L187.2 194L174.9 151.8L151.4 168Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M178.8 179.4L176.9 181.3L176.9 184L174.2 184L172.3 185.9L170.4 184L167.7 184L167.8 181.3L165.8 179.4L167.8 177.5L167.7 174.8L170.4 174.8L172.3 172.9L174.2 174.8L176.9 174.8L176.9 177.5Z" fill="var(--gold)"/><path d="M187.2 194L205.4 182.1L198.6 136.1L174.9 151.8Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M205.4 182.1L223.4 170L219.7 117.1L198.6 136.1Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M219.1 149.6L217.2 151.5L217.2 154.2L214.5 154.2L212.6 156.1L210.7 154.2L208 154.2L208 151.5L206.1 149.6L208 147.7L208 145L210.7 145L212.6 143.1L214.5 145L217.2 145L217.2 147.7Z" fill="var(--gold)"/><path d="M223.4 170L240 156.1L240 97.1L219.7 117.1Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M240 156.1L256.6 170L260.3 117.1L240 97.1Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M256.6 136.6L254.7 138.5L254.7 141.2L252 141.2L250.1 143.1L248.2 141.2L245.5 141.2L245.5 138.5L243.6 136.6L245.5 134.7L245.5 132L248.2 132L250.1 130.1L252 132L254.7 132L254.7 134.7Z" fill="var(--gold)"/><path d="M256.6 170L274.6 182.1L281.4 136.1L260.3 117.1Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M274.6 182.1L292.8 194L305.1 151.8L281.4 136.1Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M296.4 167L294.5 168.9L294.5 171.6L291.8 171.6L289.9 173.5L288 171.6L285.3 171.6L285.3 168.9L283.4 167L285.3 165.1L285.3 162.4L288 162.4L289.9 160.5L291.8 162.4L294.5 162.4L294.5 165.1Z" fill="var(--gold)"/><path d="M292.8 194L310.2 206.9L328.6 168L305.1 151.8Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M310.2 206.9L325.7 222L350.1 186.6L328.6 168Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M336.6 196.8L334.7 198.7L334.7 201.4L332 201.4L330.1 203.3L328.2 201.4L325.5 201.4L325.5 198.7L323.6 196.8L325.5 194.9L325.5 192.2L328.2 192.2L330.1 190.3L332 192.2L334.7 192.2L334.7 194.9Z" fill="var(--gold)"/><path d="M325.7 222L338.6 239.5L368.4 208.4L350.1 186.6Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M338.6 239.5L348.2 258.9L382.7 233L368.4 208.4Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M367.1 236.2L365.2 238.1L365.2 240.8L362.5 240.8L360.6 242.7L358.7 240.8L356 240.8L356 238.1L354.1 236.2L356 234.3L356 231.6L358.7 231.6L360.6 229.7L362.5 231.6L365.2 231.6L365.2 234.3Z" fill="var(--gold)"/><path d="M348.2 258.9L354.9 279.5L392.9 259.5L382.7 233Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M354.9 279.5L359.1 300.7L399.5 287.2L392.9 259.5Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M383.7 283.3L381.8 285.2L381.8 287.9L379.1 287.9L377.2 289.8L375.3 287.9L372.6 287.9L372.6 285.2L370.7 283.3L372.6 281.4L372.6 278.7L375.3 278.7L377.2 276.8L379.1 278.7L381.8 278.7L381.8 281.4Z" fill="var(--gold)"/><path d="M359.1 300.7L361.3 322.3L403 315.5L399.5 287.2Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width=".7"/><path d="M361.3 322.3L362 344L404 343.9L403 315.5Z" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".7"/><path d="M389.2 333.1L387.3 335L387.3 337.7L384.6 337.7L382.7 339.6L380.8 337.7L378.1 337.7L378.1 335L376.2 333.1L378.1 331.2L378.1 328.5L380.8 328.5L382.7 326.6L384.6 328.5L387.3 328.5L387.3 331.2Z" fill="var(--gold)"/><path d="M71 343.9L71.1 335.8L71.3 327.8L71.7 319.7L72.3 311.7L73.1 303.7L74.1 295.7L75.3 287.8L76.8 279.8L78.5 272L80.5 264.2L82.8 256.4L85.3 248.8L88.2 241.3L91.4 233.9L94.8 226.6L98.7 219.5L102.8 212.6L107.2 205.9L112 199.4L117.1 193.2L122.4 187.1L128.1 181.4L133.9 175.9L140 170.6L146.3 165.6L152.7 160.7L159.3 156.1L166 151.6L172.8 147.2L179.6 142.9L186.3 138.5L193 134L199.5 129.2L205.6 124L211.3 118.3L217.1 112.7L222.8 107L228.5 101.4L234.3 95.7L240 90.1L245.7 95.7L251.5 101.4L257.2 107L262.9 112.7L268.7 118.3L274.4 124L280.5 129.2L287 134L293.7 138.5L300.4 142.9L307.2 147.2L314 151.6L320.7 156.1L327.3 160.7L333.7 165.6L340 170.6L346.1 175.9L351.9 181.4L357.6 187.1L362.9 193.2L368 199.4L372.8 205.9L377.2 212.6L381.3 219.5L385.2 226.6L388.6 233.9L391.8 241.3L394.7 248.8L397.2 256.4L399.5 264.2L401.5 272L403.2 279.8L404.7 287.8L405.9 295.7L406.9 303.7L407.7 311.7L408.3 319.7L408.7 327.8L408.9 335.8L409 343.9" fill="none" stroke="url(#ksg)" stroke-width="7"/><path d="M63.5 343.9L63.6 335.5L63.8 327.1L64.3 318.7L64.9 310.4L65.8 302L66.8 293.7L68.1 285.4L69.7 277.2L71.5 269L73.6 260.9L76 252.9L78.8 244.9L81.8 237.1L85.1 229.4L88.8 221.9L92.9 214.5L97.2 207.4L101.9 200.4L106.9 193.7L112.3 187.2L117.9 181L123.8 175.1L129.9 169.4L136.3 163.9L142.9 158.7L149.6 153.7L156.5 148.9L163.5 144.3L170.6 139.7L177.6 135.2L184.6 130.6L191.5 125.8L198.1 120.7L204.2 114.9L210.1 109L216.1 103.1L222.1 97.2L228.1 91.3L234 85.4L240 79.5L246 85.4L251.9 91.3L257.9 97.2L263.9 103.1L269.9 109L275.8 114.9L281.9 120.7L288.5 125.8L295.4 130.6L302.4 135.2L309.4 139.7L316.5 144.3L323.5 148.9L330.4 153.7L337.1 158.7L343.7 163.9L350.1 169.4L356.2 175.1L362.1 181L367.7 187.2L373.1 193.7L378.1 200.4L382.8 207.4L387.1 214.5L391.2 221.9L394.9 229.4L398.2 237.1L401.2 244.9L404 252.9L406.4 260.9L408.5 269L410.3 277.2L411.9 285.4L413.2 293.7L414.2 302L415.1 310.4L415.7 318.7L416.2 327.1L416.4 335.5L416.5 343.9" fill="none" stroke="var(--goldl)" stroke-width="1"/><path d="M71 343.9L71.1 335.8L71.3 327.8L71.7 319.7L72.3 311.7L73.1 303.7L74.1 295.7L75.3 287.8L76.8 279.8L78.5 272L80.5 264.2L82.8 256.4L85.3 248.8L88.2 241.3L91.4 233.9L94.8 226.6L98.7 219.5L102.8 212.6L107.2 205.9L112 199.4L117.1 193.2L122.4 187.1L128.1 181.4L133.9 175.9L140 170.6L146.3 165.6L152.7 160.7L159.3 156.1L166 151.6L172.8 147.2L179.6 142.9L186.3 138.5L193 134L199.5 129.2L205.6 124L211.3 118.3L217.1 112.7L222.8 107L228.5 101.4L234.3 95.7L240 90.1L245.7 95.7L251.5 101.4L257.2 107L262.9 112.7L268.7 118.3L274.4 124L280.5 129.2L287 134L293.7 138.5L300.4 142.9L307.2 147.2L314 151.6L320.7 156.1L327.3 160.7L333.7 165.6L340 170.6L346.1 175.9L351.9 181.4L357.6 187.1L362.9 193.2L368 199.4L372.8 205.9L377.2 212.6L381.3 219.5L385.2 226.6L388.6 233.9L391.8 241.3L394.7 248.8L397.2 256.4L399.5 264.2L401.5 272L403.2 279.8L404.7 287.8L405.9 295.7L406.9 303.7L407.7 311.7L408.3 319.7L408.7 327.8L408.9 335.8L409 343.9" fill="none" stroke="var(--deep2)" stroke-width="2.4" stroke-dasharray=".1 7" stroke-linecap="round"/></g><path d="M125 344L125 338.4L125.2 332.7L125.4 327L125.7 321.4L126.2 315.8L126.7 310.1L127.4 304.5L128.2 298.9L129.2 293.3L130.3 287.8L131.6 282.3L133 276.8L134.7 271.4L136.5 266L138.6 260.7L140.8 255.6L143.3 250.5L146 245.5L148.9 240.7L152.1 236L155.5 231.5L159.1 227.1L162.9 222.9L166.9 218.9L171.1 215.1L175.4 211.4L179.8 207.9L184.4 204.5L189 201.2L193.7 198.1L198.4 195L203.2 191.9L207.9 188.8L212.7 185.8L217.4 182.7L222.1 179.5L226.8 176.3L231.3 172.9L235.7 169.4L240 165.7L244.3 169.4L248.7 172.9L253.2 176.3L257.9 179.5L262.6 182.7L267.3 185.8L272.1 188.8L276.8 191.9L281.6 195L286.3 198.1L291 201.2L295.6 204.5L300.2 207.9L304.6 211.4L308.9 215.1L313.1 218.9L317.1 222.9L320.9 227.1L324.5 231.5L327.9 236L331.1 240.7L334 245.5L336.7 250.5L339.2 255.6L341.4 260.7L343.5 266L345.3 271.4L347 276.8L348.4 282.3L349.7 287.8L350.8 293.3L351.8 298.9L352.6 304.5L353.3 310.1L353.8 315.8L354.3 321.4L354.6 327L354.8 332.7L355 338.4L355 344" fill="none" stroke="url(#ksg)" stroke-width="5" stroke-linejoin="round"/><path d="M135 344L135 338.8L135.2 333.6L135.4 328.3L135.6 323.1L136 317.9L136.5 312.7L137.1 307.5L137.8 302.3L138.7 297.1L139.6 292L140.8 286.9L142 281.8L143.5 276.8L145.1 271.8L146.9 266.9L148.9 262.1L151.1 257.3L153.5 252.7L156.1 248.1L158.9 243.7L162 239.5L165.2 235.4L168.6 231.4L172.3 227.7L176.1 224.1L180 220.6L184 217.3L188.2 214.1L192.4 211L196.7 208.1L201.1 205.1L205.5 202.3L209.9 199.5L214.3 196.7L218.7 193.8L223.1 191L227.4 188L231.7 185L235.9 181.9L240 178.7L244.1 181.9L248.3 185L252.6 188L256.9 191L261.3 193.8L265.7 196.7L270.1 199.5L274.5 202.3L278.9 205.1L283.3 208.1L287.6 211L291.8 214.1L296 217.3L300 220.6L303.9 224.1L307.7 227.7L311.4 231.4L314.8 235.4L318 239.5L321.1 243.7L323.9 248.1L326.5 252.7L328.9 257.3L331.1 262.1L333.1 266.9L334.9 271.8L336.5 276.8L338 281.8L339.2 286.9L340.4 292L341.3 297.1L342.2 302.3L342.9 307.5L343.5 312.7L344 317.9L344.4 323.1L344.6 328.3L344.8 333.6L345 338.8L345 344" fill="none" stroke="var(--goldl)" stroke-width="1" opacity=".7"/><g class="L-key"><path d="M257 111.1L252 116.1L252 123.1L245 123.1L240 128.1L235 123.1L228 123.1L228 116.1L223 111.1L228 106.1L228 99.1L235 99.1L240 94.1L245 99.1L252 99.1L252 106.1Z" fill="url(#ksv2)" stroke="url(#ksg)" stroke-width="2.4"/><path d="M247.9 114.4L244.6 115.7L243.3 119L240 117.6L236.7 119L235.4 115.7L232.1 114.4L233.5 111.1L232.1 107.8L235.4 106.5L236.7 103.2L240 104.6L243.3 103.2L244.6 106.5L247.9 107.8L246.5 111.1Z" fill="var(--goldl)"/></g><g class="L-col"><rect x="94" y="384" width="20" height="156" rx="1" fill="url(#ksm)" stroke="var(--goldd)" stroke-width=".8"/><path d="M99 390V536" stroke="var(--goldl)" stroke-width=".7" opacity=".55"/><path d="M104 390V536" stroke="var(--goldl)" stroke-width=".7" opacity=".55"/><path d="M109 390V536" stroke="var(--goldl)" stroke-width=".7" opacity=".55"/><path d="M83 356H125C124 371 117 374 116 384H92C91 374 84 371 83 356Z" fill="url(#ksc)" stroke="var(--goldd)"/><path d="M95 382q-5 -12 0 -20q5 8 0 20" fill="var(--deep)" opacity=".7"/><path d="M104 382q-5 -12 0 -20q5 8 0 20" fill="var(--deep)" opacity=".7"/><path d="M113 382q-5 -12 0 -20q5 8 0 20" fill="var(--deep)" opacity=".7"/><rect x="56" y="343" width="68" height="13" rx="2" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><path d="M59 349.5h62" stroke="var(--deep)" stroke-width="3" stroke-dasharray="3 4"/><rect x="91" y="384" width="26" height="5" rx="1" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><rect x="90" y="538" width="28" height="7" rx="3" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><rect x="87" y="545" width="34" height="8" rx="4" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><rect x="83" y="553" width="42" height="14" rx="1" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".8"/><rect x="366" y="384" width="20" height="156" rx="1" fill="url(#ksm)" stroke="var(--goldd)" stroke-width=".8"/><path d="M371 390V536" stroke="var(--goldl)" stroke-width=".7" opacity=".55"/><path d="M376 390V536" stroke="var(--goldl)" stroke-width=".7" opacity=".55"/><path d="M381 390V536" stroke="var(--goldl)" stroke-width=".7" opacity=".55"/><path d="M355 356H397C396 371 389 374 388 384H364C363 374 356 371 355 356Z" fill="url(#ksc)" stroke="var(--goldd)"/><path d="M367 382q-5 -12 0 -20q5 8 0 20" fill="var(--deep)" opacity=".7"/><path d="M376 382q-5 -12 0 -20q5 8 0 20" fill="var(--deep)" opacity=".7"/><path d="M385 382q-5 -12 0 -20q5 8 0 20" fill="var(--deep)" opacity=".7"/><rect x="356" y="343" width="68" height="13" rx="2" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><path d="M359 349.5h62" stroke="var(--deep)" stroke-width="3" stroke-dasharray="3 4"/><rect x="363" y="384" width="26" height="5" rx="1" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><rect x="362" y="538" width="28" height="7" rx="3" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><rect x="359" y="545" width="34" height="8" rx="4" fill="url(#ksc)" stroke="var(--goldd)" stroke-width=".8"/><rect x="355" y="553" width="42" height="14" rx="1" fill="url(#ksv2)" stroke="var(--goldd)" stroke-width=".8"/></g><g class="lamp L-lamp" style="transform-origin:240px 163.7px"><circle cx="240" cy="237.7" r="66" fill="url(#ksl)"/><path d="M240 163.7V191.7" stroke="var(--goldl)" stroke-width="1.6" stroke-dasharray="4 2"/><path d="M240 191.7L225 214.7M240 191.7L255 214.7" stroke="var(--goldl)" stroke-width="1.1"/><g transform="translate(240 211.7)"><path d="M-17 0H17L9 15C25 20 25 42 9 48L13 56H-13L-9 48C-25 42 -25 20 -9 15Z" fill="url(#ksv1)" stroke="var(--goldd)" stroke-width="1.2"/><path d="M-17 0H17L15 4H-15ZM-9 15H9M-20 32H20M-9 48H9" stroke="var(--deep2)" stroke-width="1.3" fill="none"/><path d="M6 24L4.2 25.8L4.2 28.2L1.8 28.2L0 30L-1.8 28.2L-4.2 28.2L-4.2 25.8L-6 24L-4.2 22.2L-4.2 19.8L-1.8 19.8L-0 18L1.8 19.8L4.2 19.8L4.2 22.2Z" fill="var(--deep)"/><path d="M-13 38q4 6 8 0q5 6 10 0q4 6 8 0" stroke="var(--deep)" fill="none" stroke-width="1.2"/><path d="M0 56v7" stroke="var(--goldl)" stroke-width="1.6"/><circle cy="66" r="3" fill="var(--goldl)"/></g></g><g fill="var(--goldl)" class="motes L-rays"><circle cx="168" cy="300" r="1.6"/><circle cx="190" cy="262" r="1.2"/><circle cx="300" cy="284" r="1.7"/><circle cx="322" cy="330" r="1.3"/><circle cx="156" cy="352" r="1.3"/><circle cx="280" cy="238" r="1.2"/><circle cx="212" cy="318" r="1.2"/><circle cx="268" cy="322" r="1.5"/></g><g class="L-book"><g transform="translate(240 546) scale(0.9) translate(-240 -546)"><ellipse cx="240" cy="400" rx="165" ry="100" fill="url(#ksl)" opacity=".5"/><path d="M156 452L178 446L316 532L320 546L292 546L286 538Z" fill="url(#ksc)" stroke="var(--goldd)" stroke-width="1.2"/><path d="M174 455L182 453L218 476L211 480ZM262 503L270 501L300 521L294 527Z" fill="var(--deep2)" opacity=".75"/><path d="M286 515L284.5 516.5L284.5 518.5L282.5 518.5L281 520L279.5 518.5L277.5 518.5L277.5 516.5L276 515L277.5 513.5L277.5 511.5L279.5 511.5L281 510L282.5 511.5L284.5 511.5L284.5 513.5Z" fill="var(--goldl)"/><path d="M324 452L302 446L164 532L160 546L188 546L194 538Z" fill="url(#ksc)" stroke="var(--goldd)" stroke-width="1.2"/><path d="M306 455L298 453L262 476L269 480ZM218 503L210 501L180 521L186 527Z" fill="var(--deep2)" opacity=".75"/><path d="M204 515L202.5 516.5L202.5 518.5L200.5 518.5L199 520L197.5 518.5L195.5 518.5L195.5 516.5L194 515L195.5 513.5L195.5 511.5L197.5 511.5L199 510L200.5 511.5L202.5 511.5L202.5 513.5Z" fill="var(--goldl)"/><circle cx="240" cy="492" r="12" fill="url(#ksv2)" stroke="var(--goldl)" stroke-width="1.6"/><path d="M248 492L245.7 494.3L245.7 497.7L242.3 497.7L240 500L237.7 497.7L234.3 497.7L234.3 494.3L232 492L234.3 489.7L234.3 486.3L237.7 486.3L240 484L242.3 486.3L245.7 486.3L245.7 489.7Z" fill="var(--goldl)"/><path d="M240 470C274 440 326 436 368 450L370 460C326 447 276 452 240 482Z" fill="var(--goldd)"/><path d="M240 467C274 437 326 433 366 447" fill="none" stroke="#f6e8c4" stroke-width="3"/><path d="M240 464C274 434 326 430 364 444" fill="none" stroke="#cbb584" stroke-width="3"/><path d="M240 461C274 431 326 427 362 441" fill="none" stroke="#f6e8c4" stroke-width="3"/><path d="M240 384C268 354 316 348 352 360L362 440C324 428 274 430 240 460Z" fill="url(#ksp1)" stroke="#b99a58" stroke-width="1"/><path d="M252 386C276 364 314 359 343 368L351 427C318 418 280 420 253 440Z" fill="none" stroke="var(--goldd)" stroke-width="2.2"/><path d="M256 389C278 369 314 364 339 372L346 421C316 413 282 415 257 433Z" fill="none" stroke="var(--gold)" stroke-width=".8"/><path d="M262 395C282 378 312 372 335 379" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="13 3 7 3"/><path d="M262.1 403.4C282 386.4 312 380.4 336.2 387.4" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="8 3 15 3"/><path d="M262.2 411.8C282 394.8 312 388.8 337.4 395.8" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="11 3 5 3"/><path d="M262.3 420.2C282 403.2 312 397.2 338.6 404.2" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="6 3 12 3"/><path d="M262.4 428.6C282 411.6 312 405.6 339.8 412.6" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="14 3 9 3"/><path d="M360.5 392L358.6 393.9L358.6 396.6L355.9 396.6L354 398.5L352.1 396.6L349.4 396.6L349.4 393.9L347.5 392L349.4 390.1L349.4 387.4L352.1 387.4L354 385.5L355.9 387.4L358.6 387.4L358.6 390.1Z" fill="var(--gold)" stroke="var(--goldd)" stroke-width=".8"/><path d="M240 470C206 440 154 436 112 450L110 460C154 447 204 452 240 482Z" fill="var(--goldd)"/><path d="M240 467C206 437 154 433 114 447" fill="none" stroke="#f6e8c4" stroke-width="3"/><path d="M240 464C206 434 154 430 116 444" fill="none" stroke="#cbb584" stroke-width="3"/><path d="M240 461C206 431 154 427 118 441" fill="none" stroke="#f6e8c4" stroke-width="3"/><path d="M240 384C212 354 164 348 128 360L118 440C156 428 206 430 240 460Z" fill="url(#ksp2)" stroke="#b99a58" stroke-width="1"/><path d="M228 386C204 364 166 359 137 368L129 427C162 418 200 420 227 440Z" fill="none" stroke="var(--goldd)" stroke-width="2.2"/><path d="M224 389C202 369 166 364 141 372L134 421C164 413 198 415 223 433Z" fill="none" stroke="var(--gold)" stroke-width=".8"/><path d="M218 395C198 378 168 372 145 379" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="13 3 7 3"/><path d="M217.9 403.4C198 386.4 168 380.4 143.8 387.4" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="8 3 15 3"/><path d="M217.8 411.8C198 394.8 168 388.8 142.6 395.8" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="11 3 5 3"/><path d="M217.7 420.2C198 403.2 168 397.2 141.4 404.2" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="6 3 12 3"/><path d="M217.6 428.6C198 411.6 168 405.6 140.2 412.6" fill="none" stroke="#3d4a45" stroke-opacity=".62" stroke-width="2" stroke-dasharray="14 3 9 3"/><path d="M132.5 392L130.6 393.9L130.6 396.6L127.9 396.6L126 398.5L124.1 396.6L121.4 396.6L121.4 393.9L119.5 392L121.4 390.1L121.4 387.4L124.1 387.4L126 385.5L127.9 387.4L130.6 387.4L130.6 390.1Z" fill="var(--gold)" stroke="var(--goldd)" stroke-width=".8"/><path d="M240 384V462" stroke="#a98a4a" stroke-width="2"/><path d="M240 460C244 480 252 484 250 506L245 501L240 507C243 486 236 478 238 460Z" fill="var(--goldd)"/></g></g><rect x="14" y="566" width="452" height="15" fill="url(#ksv2)" stroke="url(#ksg)" stroke-width="2"/><rect x="2" y="581" width="476" height="17" fill="url(#ksv2)" stroke="url(#ksg)" stroke-width="2"/><path d="M12 589.5H468" stroke="var(--gold)" stroke-width="4" stroke-dasharray="4 8"/></svg></div>
+<nav class="gn" id="nav" aria-label="أقسام الموقع"><span class="pill"></span>
+ <a href="#home" data-v="home" title="الرئيسية" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11C4 7 8 6 12 2c4 4 8 5 8 9v10zM9 21v-5a3 3 0 0 1 6 0v5"/></svg></a>
+ <a href="#plan" data-v="plan" title="خطتي" aria-label="خطتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5M9 15l2 2 4-4"/></svg></a>
+ <a href="#board" data-v="board" title="لوحة الصدارة" aria-label="لوحة الصدارة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3c0 4 1 6 4 6M17 5h4c0 4-1 6-4 6M12 15v4M8 21h8"/></svg></a>
+ <a href="#account" data-v="account" id="navAccount" title="حسابي" aria-label="حسابي"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21c.6-5 4-7.500 8.500-7.500s7.900 2.500 8.500 7.500"/></svg></a>
+ <a href="#admin" data-v="admin" id="navAdmin" title="الإدارة" aria-label="الإدارة" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/></svg></a>
+</nav>
 <footer class="band wrap">
  <div class="foot-main">نص القرآن الكريم بالرسم العثماني من مشروع quran-json (Tanzil). أسئلة التفسير مستخرجة من ملفات يرفعها المشرفون. · <a href="#account">حسابي ودخول المشرفين</a></div>
  <div class="credit">تصميم طارق الشمري</div>
@@ -473,18 +622,24 @@ function qnavSync(){document.querySelectorAll('.qnav [data-need]').forEach(funct
 new MutationObserver(qnavSync).observe(document.getElementById('adminBody'),{subtree:true,attributes:true,attributeFilter:['hidden']});qnavSync();
 </script>
 <script>
-(function(){var M={asil:"#0f3d3e",makhtuta:"#8f5a12",layl:"#0c1630"};
-function apply(k){if(!M[k])k="asil";var r=document.documentElement;if(k==="asil")delete r.dataset.skin;else r.dataset.skin=k;
+(function(){var M={petrol:"#0d4560",turq:"#0a5559",egg:"#45244d",oud:"#4d2d1a",coal:"#2b313b",green:"#0f3d3e"},b=document.getElementById("themeBtn"),p=document.getElementById("themePop"),bs=p.querySelectorAll("button");
+function apply(k){if(!M[k])k="petrol";var r=document.documentElement;if(k==="petrol")delete r.dataset.skin;else r.dataset.skin=k;
 try{localStorage.setItem("tq-skin",k)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[k];
-document.querySelectorAll(".skins button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.skin===k)})}
-document.querySelectorAll(".skins button").forEach(function(b){b.onclick=function(){apply(b.dataset.skin)}});
-apply(document.documentElement.dataset.skin||"asil");})();
+bs.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.skin===k)})}
+function open(v){p.hidden=!v;b.setAttribute("aria-expanded",v)}
+b.onclick=function(){open(p.hidden)};bs.forEach(function(x){x.onclick=function(){apply(x.dataset.skin)}});
+document.addEventListener("click",function(e){if(!p.hidden&&!e.target.closest(".tools"))open(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){open(false);b.focus()}});
+apply(document.documentElement.dataset.skin||"petrol");})();
 </script>
 
-<script src="config.js?v=16"></script>
+<script src="config.js?v=17"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=16"></script>
-<script src="plan.js?v=16"></script>
-<script src="account.js?v=16"></script>
+<script src="app.js?v=17"></script>
+<script src="plan.js?v=17"></script>
+<script src="account.js?v=17"></script>
+<script src="home.js?v=17"></script>
+<script>/* المشهد الثلاثي الأبعاد: يُحمَّل بعد اكتمال الصفحة، ولا يُحمَّل عند توفير البيانات */
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=17').catch(function(){})},300)});</script>
 </body>
 </html>
