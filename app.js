@@ -43,7 +43,7 @@ let role = null, session = null;
 
 // مشاركة الاتصال مع ملفات الخطة والحساب
 window.TQ = { sb, get session(){ return session }, get role(){ return role }, refreshRole: () => refreshRole(), show: v => show(v),
-  loadSurah: n => loadSurah(n), surName: n => SUR[n], hifzStart: () => { const g = hifzScope().segs[0]; return { s: g.s, a: g.a1 } } };
+  loadSurah: n => loadSurah(n), surName: n => SUR[n], hifzStart: () => { const g = hifzScope().segs[0]; return { s: g.s, a: g.a1, j: Math.max(0, JUZ.findIndex(x => x && x[0] === g.s && x[1] === g.a1)) } } };
 
 /* ---------- player identity (per device) ---------- */
 let pid = LS.get('tq-pid');

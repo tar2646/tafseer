@@ -2,7 +2,7 @@
 const VERSION = 'tq-v20';
 const SHELL = [
   './', './index.html', './app.js?v=20', './plan.js?v=20', './account.js?v=20', './home.js?v=20', './config.js?v=20', './manifest.webmanifest',
-  './fonts/UthmanicHafs.woff2', './fonts/UthmanTN1.woff2', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
+  './fonts/UthmanicHafs.woff2', './fonts/UthmanTN1.woff2', './pages/001.webp', './pages/002.webp', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

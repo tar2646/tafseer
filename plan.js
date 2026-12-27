@@ -460,5 +460,5 @@ ranges();draw();
 </body></html>`;
   w.document.open(); w.document.write(html); w.document.close();
 }
-window.TQPlan = { today: todayList, schedule, fmtAmount, pageOrder, merge, getStore: store, setStore, summary, readOnlyHTML, live, printPlans, printMany };
+window.TQPlan = { surahPage: s => SP[s], juzPage: juzStart, today: todayList, schedule, fmtAmount, pageOrder, merge, getStore: store, setStore, summary, readOnlyHTML, live, printPlans, printMany };
 })();
