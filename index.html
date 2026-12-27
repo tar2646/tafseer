@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مراجعة التفسير">
 <title>مراجعة التفسير</title>
-<script>/* الأسماء القديمة: الأصيل ← البترولي، المخطوطة ← العودي، الليل ← الفحمي */try{var k=localStorage.getItem("tq-skin"),o={asil:"petrol",makhtuta:"oud",layl:"coal"};k=o[k]||k;if(k&&k!=="petrol")document.documentElement.dataset.skin=k}catch(e){}</script>
+<script>/* الأسماء القديمة: الأصيل ← البترولي، المخطوطة ← العودي، الليل ← الفحمي، الباذنجاني ← السماوي */try{var k=localStorage.getItem("tq-skin"),o={asil:"petrol",makhtuta:"oud",layl:"coal",egg:"sama"};k=o[k]||k;if(k&&k!=="petrol")document.documentElement.dataset.skin=k}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -29,7 +29,7 @@
 --hd-ink:#f5f1e6;--hd-head:#fff;--hd-sub:#d3dadd;--star-ink:#fbf1d6;--on-gold:#1b1408;--today:color-mix(in srgb,var(--gold) 20%,transparent);
 --f-head:"Amiri";--f-body:"IBM Plex Sans Arabic";--r:14px}
 :root[data-skin=turq]{--bg:#04272b;--deep2:#06383c;--deep:#0a5559;--g2:#128583;--gold3:#f8d0ae;--gold:#d98f5c;--goldd:#a35a30}
-:root[data-skin=egg]{--bg:#1f0f25;--deep2:#2d1634;--deep:#45244d;--g2:#6e3d73;--gold3:#fadad2;--gold:#dfa798;--goldd:#a96a5e}
+:root[data-skin=sama]{--bg:#0c3049;--deep2:#114264;--deep:#1b5d8c;--g2:#2f86bd;--gold3:#ffffff;--gold:#d3e8f6;--goldd:#86b0cc}
 :root[data-skin=oud]{--bg:#22130b;--deep2:#321c10;--deep:#4d2d1a;--g2:#7a4a2c}
 :root[data-skin=coal]{--bg:#121519;--deep2:#1b1f26;--deep:#2b313b;--g2:#4b5463;--gold3:#c4f1ea;--gold:#62c9bd;--goldd:#2c8d84}
 :root[data-skin=green]{--bg:#0a2325;--deep2:#0a2c2d;--deep:#0f3d3e;--g2:#1c5c5b}
@@ -412,7 +412,7 @@ body.fest .arch{display:grid}body.fest .arch .h3d{display:none}
    <div class="tools">
     <button type="button" class="ib" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="تغيير ألوان الموقع" title="تغيير الألوان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a9.500 9.500 0 1 0 0 19c1.700 0 2.300-1.200 1.900-2.400-.5-1.500.4-2.900 2-2.900h2.100c2 0 3.500-1.500 3.500-3.700C21.500 6.700 17.200 2.500 12 2.500z" fill="none" stroke="currentColor" stroke-width="1.700"/><g fill="var(--gold3)"><circle cx="7.300" cy="12.300" r="1.600"/><circle cx="9.300" cy="7.700" r="1.600"/><circle cx="14.300" cy="6.900" r="1.600"/><circle cx="17.800" cy="10.500" r="1.600"/></g></svg></button>
     <a class="ib tx" href="#account" id="topAccount">حسابي</a>
-    <div class="tp" id="themePop" hidden><h2>ألوان الموقع</h2><div role="group" aria-label="ألوان الموقع"><button type="button" data-skin="petrol"><i style="--a:#0d4560;--b:#d9b25a"></i>بترولي وذهبي</button><button type="button" data-skin="turq"><i style="--a:#0a5559;--b:#d98f5c"></i>فيروزي ونحاسي</button><button type="button" data-skin="egg"><i style="--a:#45244d;--b:#dfa798"></i>باذنجاني ووردي</button><button type="button" data-skin="oud"><i style="--a:#4d2d1a;--b:#d9b25a"></i>عودي وذهبي</button><button type="button" data-skin="coal"><i style="--a:#2b313b;--b:#62c9bd"></i>فحمي وفيروزي</button><button type="button" data-skin="green"><i style="--a:#0f3d3e;--b:#d9b25a"></i>أخضر وذهبي</button></div></div>
+    <div class="tp" id="themePop" hidden><h2>ألوان الموقع</h2><div role="group" aria-label="ألوان الموقع"><button type="button" data-skin="petrol"><i style="--a:#0d4560;--b:#d9b25a"></i>بترولي وذهبي</button><button type="button" data-skin="turq"><i style="--a:#0a5559;--b:#d98f5c"></i>فيروزي ونحاسي</button><button type="button" data-skin="sama"><i style="--a:#2f86bd;--b:#ffffff"></i>سماوي وأبيض</button><button type="button" data-skin="oud"><i style="--a:#4d2d1a;--b:#d9b25a"></i>عودي وذهبي</button><button type="button" data-skin="coal"><i style="--a:#2b313b;--b:#62c9bd"></i>فحمي وفيروزي</button><button type="button" data-skin="green"><i style="--a:#0f3d3e;--b:#d9b25a"></i>أخضر وذهبي</button></div></div>
    </div>
   </div>
   <div class="hero" id="hero" data-shot="full">
@@ -622,7 +622,7 @@ function qnavSync(){document.querySelectorAll('.qnav [data-need]').forEach(funct
 new MutationObserver(qnavSync).observe(document.getElementById('adminBody'),{subtree:true,attributes:true,attributeFilter:['hidden']});qnavSync();
 </script>
 <script>
-(function(){var M={petrol:"#0d4560",turq:"#0a5559",egg:"#45244d",oud:"#4d2d1a",coal:"#2b313b",green:"#0f3d3e"},b=document.getElementById("themeBtn"),p=document.getElementById("themePop"),bs=p.querySelectorAll("button");
+(function(){var M={petrol:"#0d4560",turq:"#0a5559",sama:"#1b5d8c",oud:"#4d2d1a",coal:"#2b313b",green:"#0f3d3e"},b=document.getElementById("themeBtn"),p=document.getElementById("themePop"),bs=p.querySelectorAll("button");
 function apply(k){if(!M[k])k="petrol";var r=document.documentElement;if(k==="petrol")delete r.dataset.skin;else r.dataset.skin=k;
 try{localStorage.setItem("tq-skin",k)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[k];
 bs.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.skin===k)})}
@@ -633,13 +633,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){
 apply(document.documentElement.dataset.skin||"petrol");})();
 </script>
 
-<script src="config.js?v=17"></script>
+<script src="config.js?v=18"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=17"></script>
-<script src="plan.js?v=17"></script>
-<script src="account.js?v=17"></script>
-<script src="home.js?v=17"></script>
+<script src="app.js?v=18"></script>
+<script src="plan.js?v=18"></script>
+<script src="account.js?v=18"></script>
+<script src="home.js?v=18"></script>
 <script>/* المشهد الثلاثي الأبعاد: يُحمَّل بعد اكتمال الصفحة، ولا يُحمَّل عند توفير البيانات */
-addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=17').catch(function(){})},300)});</script>
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=18').catch(function(){})},300)});</script>
 </body>
 </html>

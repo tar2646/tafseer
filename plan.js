@@ -381,7 +381,7 @@ function printMany(list, first){
   const w = window.open('', '_blank'); if (!w) { alert('منع المتصفح فتح صفحة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.'); return }
   // ألوان المظهر الحالي والشعار نفسه (مضمَّن، فلا يحتاج تحميلاً)
   const cs = getComputedStyle(document.documentElement), v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
-  const vars = `--deep:${v('--deep', '#0f3d3e')};--deep2:${v('--deep2', '#0b2e2f')};--gold:${v('--gold', '#c8a24a')};--gold3:${v('--gold3', '#e9d08a')};--star-ink:${v('--star-ink', '#f3e6bd')}`;
+  const vars = `--deep:${v('--deep', '#0f3d3e')};--deep2:${v('--deep2', '#0b2e2f')};--gold:${v('--goldd', '#a97b2a')};--gold3:${v('--gold3', '#e9d08a')};--star-ink:${v('--star-ink', '#f3e6bd')}`;
   const logoEl = document.querySelector('.brand svg'), logo = logoEl ? logoEl.outerHTML.replace(/class="[^"]*"/, 'class="lg"') : '';
   const has = k => D.some(m => m.p[k]), many = D.length > 1;
   const tOpts = [['hifz', 'خطة الحفظ'], ['review', 'خطة المراجعة']].filter(([k]) => has(k));
