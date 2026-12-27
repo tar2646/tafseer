@@ -490,27 +490,40 @@ document.addEventListener('click', async e => {
 
 /* ---------- admin: banks ---------- */
 const bOpen = new Set();
+let bAct = null; // الصف المفتوح: { t: اسم البنك، m: 'del' أو 'ren' }
 const nFiles = n => n === 1 ? 'ملف واحد' : n === 2 ? 'ملفان' : n <= 10 ? n + ' ملفات' : n + ' ملفاً';
 const nQs = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : n <= 10 ? n + ' أسئلة' : n + ' سؤالاً';
 function renderBanksTable(){
   const el = $('#banksTable'); if (!el) return;
-  const bc = $('#banksCount'); if (bc) bc.textContent = banks.length ? `(${nFiles(banks.length)}، ${nQs(banks.reduce((n, b) => n + b.questions.length, 0))})` : '(لا توجد)';
+  const bc = $('#banksCount'); if (bc) bc.textContent = banks.length ? `(${nFiles(new Set(banks.map(b => b.title)).size)}، ${nQs(banks.reduce((n, b) => n + b.questions.length, 0))})` : '(لا توجد)';
   if (!banks.length) { el.innerHTML = '<div class="empty">لا توجد بنوك أسئلة بعد.</div>'; return }
-  // تجميع الملفات حسب الجزء (بترتيب المصحف)، وكل جزء قائمة منسدلة
-  const groups = new Map(); banks.forEach(b => { const k = b.sn ? 'j' + b.juz[0] : 'x'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b) });
+  // البنك الكبير محفوظ في القاعدة دفعات من 100 سؤال: تُعرض دفعاته صفاً واحداً بمجموعها
+  const byT = new Map(); banks.forEach(b => { const g = byT.get(b.title); if (!g) byT.set(b.title, { title: b.title, file: b.file, at: b.at, sn: b.sn, juz: b.juz, n: b.questions.length }); else { g.n += b.questions.length; if (b.at > g.at) g.at = b.at } });
+  // تجميع البنوك حسب الجزء (بترتيب المصحف)، وكل جزء قائمة منسدلة
+  const groups = new Map(); [...byT.values()].forEach(b => { const k = b.sn ? 'j' + b.juz[0] : 'x'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b) });
   const keys = [...groups.keys()].sort((a, b) => a === 'x' ? 1 : b === 'x' ? -1 : +a.slice(1) - +b.slice(1));
-  const row = b => `<tr><td>${esc(b.title)}<br><span class="note">${esc(b.file)}</span></td><td class="n">${b.questions.length}</td><td>${b.at ? new Date(b.at).toLocaleDateString('ar-SA') : ''}</td><td class="n"><button class="btn danger" data-del="${esc(b.id)}">حذف</button></td></tr>`;
-  el.innerHTML = keys.map(k => { const list = groups.get(k), q = list.reduce((n, b) => n + b.questions.length, 0);
+  const act = b => !bAct || bAct.t !== b.title ? '' : bAct.m === 'del'
+    ? `<tr class="act"><td colspan="4"><div class="warn" role="alert"><b>حذف «${esc(b.title)}» كاملاً؟</b><p>ستُحذف أسئلته كلها من الموقع: ${nQs(b.n)}. ولا تعود إلا من نسخة احتياطية، فنزّل نسخة أولاً إن لم تكن عندك.</p><div class="row"><button class="btn danger" type="button" data-bdo>نعم، احذف ${nQs(b.n)}</button><button class="btn" type="button" data-bno>إلغاء</button></div><p class="note" data-bmsg role="status"></p></div></td></tr>`
+    : `<tr class="act"><td colspan="4"><label class="f" for="bRen">الاسم الجديد</label><input type="text" id="bRen" maxlength="120" value="${esc(b.title)}"><div class="row"><button class="btn pri" type="button" data-bdo>حفظ الاسم</button><button class="btn" type="button" data-bno>إلغاء</button></div><p class="note" data-bmsg role="status">إن كتبت اسم بنك موجود، انضمت الأسئلة إليه.</p></td></tr>`;
+  const row = b => `<tr><td>${esc(b.title)}<br><span class="note">${esc(b.file)}</span></td><td class="n">${b.n}</td><td>${b.at ? new Date(b.at).toLocaleDateString('ar-SA') : ''}</td><td class="n"><button class="btn" type="button" data-bact="ren" data-t="${esc(b.title)}">تعديل الاسم</button> <button class="btn danger" type="button" data-bact="del" data-t="${esc(b.title)}">حذف</button></td></tr>${act(b)}`;
+  el.innerHTML = keys.map(k => { const list = groups.get(k), q = list.reduce((n, b) => n + b.n, 0);
     return `<details class="fold sub" data-bgrp="${k}" ${bOpen.has(k) ? 'open' : ''}><summary>${k === 'x' ? 'ملفات أخرى' : 'الجزء ' + k.slice(1)} <span class="note">(${nFiles(list.length)}، ${nQs(q)})</span></summary>
      <table class="bk"><thead><tr><th>البنك</th><th>الأسئلة</th><th>أضيف</th><th></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></details>` }).join('');
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('[data-bgrp]')) d.open ? bOpen.add(d.dataset.bgrp) : bOpen.delete(d.dataset.bgrp) }, true);
 document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-del]'); if (!b || !sb) return;
-  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'تأكيد الحذف'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'حذف' } }, 4000); return }
+  const o = e.target.closest('[data-bact]');
+  if (o) { bAct = { t: o.dataset.t, m: o.dataset.bact }; renderBanksTable(); const f = $(bAct.m === 'ren' ? '#bRen' : '[data-bno]'); if (f) f.focus(); return }
+  if (e.target.closest('[data-bno]')) { bAct = null; renderBanksTable(); return }
+  const b = e.target.closest('[data-bdo]'); if (!b || !sb || !bAct) return;
+  const { t, m } = bAct, ids = banks.filter(x => x.title === t).map(x => x.id), say = x => { b.disabled = false; $('[data-bmsg]').textContent = x };
+  const name = m === 'ren' ? $('#bRen').value.trim().replace(/\s+/g, ' ') : '';
+  if (m === 'ren' && !name) { say('اكتب اسماً للبنك.'); return }
+  if (m === 'ren' && name === t) { bAct = null; renderBanksTable(); return }
   b.disabled = true;
-  const { error } = await sb.from('banks').delete().eq('id', b.dataset.del);
-  if (error) b.textContent = 'تعذّر الحذف'; else loadBanks();
+  const { data, error } = await (m === 'del' ? sb.from('banks').delete() : sb.from('banks').update({ title: name })).in('id', ids).select('id');
+  if (error || (data || []).length !== ids.length) { say(m === 'del' ? 'تعذّر الحذف كاملاً. حدّث الصفحة وتحقق من القائمة.' : 'تعذّر تعديل الاسم كاملاً. حدّث الصفحة وتحقق من القائمة.'); return }
+  bAct = null; loadBanks();
 });
 
 /* ---------- admin: PDF → questions ---------- */

@@ -139,6 +139,11 @@ table.bk{width:100%;border-collapse:collapse}
 table.bk td,table.bk th{text-align:start;padding:10px 8px;border-top:1px solid var(--line)}
 table.bk th{font-size:14px;color:var(--mute);border-top:0;font-weight:500}
 table.bk td.n{text-align:end;white-space:nowrap}
+table.bk tr.act td{border-top:0;padding-top:0}
+table.bk .warn{border:1px solid var(--bad);border-radius:14px;padding:14px}
+table.bk .warn p{margin:6px 0 12px}
+table.bk .act .row{margin-top:10px}
+@media (max-width:640px){#banksTable tr:not(.act)>:nth-child(3){display:none}#banksTable tr:not(.act)>td:last-child{white-space:normal}#banksTable tr:not(.act)>td:last-child .btn{display:block;width:100%;margin:0 0 6px;padding-inline:10px;white-space:nowrap}}
 .banner{background:var(--badbg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:700px){.cards,.grid2{grid-template-columns:minmax(0,1fr)}}
@@ -633,13 +638,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){
 apply(document.documentElement.dataset.skin||"petrol");})();
 </script>
 
-<script src="config.js?v=18"></script>
+<script src="config.js?v=19"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=18"></script>
-<script src="plan.js?v=18"></script>
-<script src="account.js?v=18"></script>
-<script src="home.js?v=18"></script>
+<script src="app.js?v=19"></script>
+<script src="plan.js?v=19"></script>
+<script src="account.js?v=19"></script>
+<script src="home.js?v=19"></script>
 <script>/* المشهد الثلاثي الأبعاد: يُحمَّل بعد اكتمال الصفحة، ولا يُحمَّل عند توفير البيانات */
-addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=18').catch(function(){})},300)});</script>
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=19').catch(function(){})},300)});</script>
 </body>
 </html>
