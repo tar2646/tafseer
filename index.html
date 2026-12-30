@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d4560">
+<meta name="theme-color" content="#f4f4f0">
 <meta name="description" content="اختبارات ومراجعة في التفسير وحفظ القرآن الكريم، وخطط للحفظ والمراجعة">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مراجعة التفسير">
 <title>مراجعة التفسير</title>
-<script>/* الأسماء القديمة: الأصيل ← البترولي، المخطوطة ← العودي، الليل ← الفحمي، الباذنجاني ← السماوي */try{var k=localStorage.getItem("tq-skin"),o={asil:"petrol",makhtuta:"oud",layl:"coal",egg:"sama"};k=o[k]||k;if(k&&k!=="petrol")document.documentElement.dataset.skin=k}catch(e){}</script>
+<script>/* الأسماء القديمة: الأصيل ← البترولي، المخطوطة ← العودي، الليل ← الفحمي، الباذنجاني ← السماوي */var k="l-pearl";try{var s=localStorage.getItem("tq-skin2"),p=localStorage.getItem("tq-skin"),o={asil:"petrol",makhtuta:"oud",layl:"coal",egg:"sama"};p=o[p]||p;k=s||(p&&p!=="petrol"?p:k)}catch(e){}if(k!=="petrol")document.documentElement.dataset.skin=k;</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -33,6 +33,15 @@
 :root[data-skin=oud]{--bg:#22130b;--deep2:#321c10;--deep:#4d2d1a;--g2:#7a4a2c}
 :root[data-skin=coal]{--bg:#121519;--deep2:#1b1f26;--deep:#2b313b;--g2:#4b5463;--gold3:#c4f1ea;--gold:#62c9bd;--goldd:#2c8d84}
 :root[data-skin=green]{--bg:#0a2325;--deep2:#0a2c2d;--deep:#0f3d3e;--g2:#1c5c5b}
+/* المظاهر الفاتحة (اسمها يبدأ بـ l-): bg الخلفية، deep2 سطح القوائم، deep اللون الأساسي للأزرار والمجسم، g2 درجته الفاتحة، cov2 درجته الداكنة، goldd ذهبي النصوص */
+:root[data-skin=l-pearl]{--bg:#f4f4f0;--deep2:#fbfbf8;--deep:#2f6a80;--g2:#8fb4c0;--cov2:#1f5266;--gold3:#e6cf96;--gold:#c9a253;--goldd:#805c17}
+:root[data-skin=l-sand]{--bg:#f6f0e4;--deep2:#fcf8ef;--deep:#66764a;--g2:#b3bd95;--cov2:#4c5a35;--gold3:#ead09a;--gold:#cba058;--goldd:#81591a}
+:root[data-skin=l-sky]{--bg:#ecf3f8;--deep2:#f8fbfd;--deep:#3f789c;--g2:#9dc3da;--cov2:#2c5c7c;--gold3:#e8d6a8;--gold:#c8a55f;--goldd:#785a1c}
+:root[data-skin=l-mint]{--bg:#edf4ef;--deep2:#f8fcf9;--deep:#3f7a68;--g2:#9cc7b7;--cov2:#2d5e50;--gold3:#e6d19a;--gold:#c5a052;--goldd:#765a18}
+:root[data-skin=l-clay]{--bg:#f7efe8;--deep2:#fdf8f4;--deep:#92604a;--g2:#d6b09b;--cov2:#74483a;--gold3:#ecd0a6;--gold:#cc9c62;--goldd:#85551f}
+:root[data-skin=l-silver]{--bg:#f0f2f5;--deep2:#fafbfc;--deep:#566c84;--g2:#aebccc;--cov2:#405469;--gold3:#e2d3ab;--gold:#bfa468;--goldd:#6f5a25}
+:root[data-skin^=l-]{color-scheme:light;--ink:color-mix(in srgb,var(--deep) 28%,#1a1d1e);--mute:color-mix(in srgb,var(--deep) 38%,#4c5254);--hd-ink:var(--ink);--hd-sub:var(--mute);--hd-head:var(--ink);
+--gold2:var(--goldd);--goldl:var(--goldd);--line:color-mix(in srgb,var(--deep) 24%,transparent);--card:rgba(255,255,255,.72);--field:rgba(255,255,255,.7);--ok:#1d6f49;--bad:#a83a2a;--okbg:#e0f1e6;--badbg:#f9e5e0;--today:color-mix(in srgb,var(--gold) 20%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.7 var(--f-body),system-ui,sans-serif;overflow-x:clip}
@@ -259,7 +268,8 @@ header .band{padding-block:14px 0}
 .ib:focus-visible,.gn a:focus-visible,.tp button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ib svg{width:25px;height:25px}
 .tp{position:absolute;z-index:40;top:56px;inset-inline-end:0;width:min(330px,calc(100vw - 32px));padding:16px;border-radius:24px;border:1px solid rgba(255,255,255,.34);background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.07)),color-mix(in srgb,var(--deep2) 84%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.tp h2{font-size:20px;margin-bottom:10px}
+.tp h2{font-size:20px;margin-bottom:10px}.tp h3{font:500 13px/1.5 var(--f-body);color:var(--mute);margin:10px 0 4px}
+.tp{max-height:calc(100vh - 170px);overflow:auto}
 .tp div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tp button{display:grid;justify-items:center;gap:6px;padding:10px 4px;border:1px solid transparent;border-radius:16px;background:none;color:var(--ink);cursor:pointer;font-size:13px;line-height:1.35}
 .tp button:hover{background:rgba(255,255,255,.08)}
@@ -319,7 +329,7 @@ footer{border:0}footer .credit{font-size:18px}
 /* خريطة الالتزام */
 .hm{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px}
 .hm i{aspect-ratio:1;border-radius:7px;border:1px solid rgba(255,255,255,.26);display:block}
-.hm .off{border-style:dashed;opacity:.45}.hm .l1{background:color-mix(in srgb,var(--gold) 38%,transparent)}.hm .l2{background:var(--gold);border-color:var(--gold3)}
+.hm .off{border-style:dashed;opacity:.45}:is(.hm,.hk) .l1{background:color-mix(in srgb,var(--gold) 38%,transparent)}:is(.hm,.hk) .l2{background:var(--gold);border-color:var(--gold3)}
 .hm .td{outline:2px solid #fff;outline-offset:1px}
 .hk{display:flex;gap:6px 18px;flex-wrap:wrap;margin:12px 0 0}.hk span{display:inline-flex;align-items:center;gap:7px}.hk i{width:16px;aspect-ratio:1;border-radius:4px;border:1px solid rgba(255,255,255,.26)}
 /* العدّاد */
@@ -390,6 +400,67 @@ body.fest .arch{display:grid}body.fest .arch .h3d{display:none}
  .hero>div,.sc #homeBoard{padding:14px 16px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.2)}
  .sc .namebar{margin:0;padding:10px 14px;border-radius:20px}.sc{padding-top:46vh;padding-top:46svh;gap:10px}
 }
+/* ===== المظاهر الفاتحة ===== */
+:root[data-skin^=l-] body::before{background:radial-gradient(90% 620px at 22% 0,color-mix(in srgb,var(--g2) 38%,transparent),transparent 75%),radial-gradient(70% 60% at 100% 100%,color-mix(in srgb,var(--gold3) 34%,transparent),transparent)}
+:root[data-skin^=l-] select,:root[data-skin^=l-] input[type=date]{color-scheme:light}
+:root[data-skin^=l-] .brand svg{filter:drop-shadow(0 2px 5px rgba(40,50,55,.18))}
+:root[data-skin^=l-] .brand b{color:var(--goldd);background-image:linear-gradient(100deg,var(--goldd),color-mix(in srgb,var(--gold) 55%,var(--goldd)) 55%,var(--goldd))}
+:root[data-skin^=l-] .hero h1{color:var(--ink)}
+:root[data-skin^=l-] .hero .hay,:root[data-skin^=l-] .res .big{color:var(--goldd)}
+:root[data-skin^=l-] .lampline{color:var(--goldd)!important}
+:root[data-skin^=l-] .ib,:root[data-skin^=l-] .btn,:root[data-skin^=l-] .wd,:root[data-skin^=l-] .chip{border-color:var(--line);background:rgba(255,255,255,.75)}
+:root[data-skin^=l-] .ib:hover,:root[data-skin^=l-] .btn:not(:disabled):hover{border-color:var(--deep)}
+:root[data-skin^=l-] .btn.pri,:root[data-skin^=l-] .btn.gold{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-skin^=l-] .btn.danger{border-color:currentColor}
+:root[data-skin^=l-] .wd.ok{border-color:var(--ok);background:var(--okbg)}
+:root[data-skin^=l-] :is(.btn,.opt,.ib,input,select,textarea,.gn a,.tp button):focus-visible{outline-color:var(--deep)}
+:root[data-skin^=l-] .card,:root[data-skin^=l-] .panel,:root[data-skin^=l-] .qcard,:root[data-skin^=l-] ol.lb,:root[data-skin^=l-] .rv,:root[data-skin^=l-] .reqs,:root[data-skin^=l-] .pq{background:rgba(255,255,255,.78);border-color:var(--line);box-shadow:0 10px 28px color-mix(in srgb,var(--deep) 10%,transparent)}
+:root[data-skin^=l-] .pq,:root[data-skin^=l-] .rv,:root[data-skin^=l-] .reqs{box-shadow:none}
+:root[data-skin^=l-] .reqs.hot,:root[data-skin^=l-] .panel.pend{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,#fff)}
+:root[data-skin^=l-] .panel.pend.no{border-color:var(--bad);background:var(--badbg)}
+:root[data-skin^=l-] .sc.now .card{border-color:var(--gold);box-shadow:0 16px 40px color-mix(in srgb,var(--deep) 16%,transparent)}
+:root[data-skin^=l-] .card:has(.corner) h2{color:var(--ink);border-bottom-color:color-mix(in srgb,var(--gold) 60%,transparent);background:linear-gradient(to left,color-mix(in srgb,var(--g2) 46%,#fff),color-mix(in srgb,var(--g2) 24%,#fff) 62%,color-mix(in srgb,var(--gold3) 48%,#fff))}
+:root[data-skin^=l-] .card .corner{color:var(--gold)}
+:root[data-skin^=l-] .opt{background:#fff}
+:root[data-skin^=l-] .opt .k{background:color-mix(in srgb,var(--gold) 55%,#fff)}
+:root[data-skin^=l-] .opt.right{background:var(--okbg)}
+:root[data-skin^=l-] .opt.wrong{background:var(--badbg)}
+:root[data-skin^=l-] .opt.right .k,:root[data-skin^=l-] .opt.wrong .k{color:#fff}
+:root[data-skin^=l-] .opt.right .k{background:var(--ok)}
+:root[data-skin^=l-] .opt.wrong .k{background:var(--bad)}
+:root[data-skin^=l-] .rk{background:color-mix(in srgb,var(--deep) 14%,#fff)}
+:root[data-skin^=l-] .rk.g1{background:var(--gold)}
+:root[data-skin^=l-] .rk.g2{background:#b9c2c0}
+:root[data-skin^=l-] .rk.g3{background:#d3a37c;color:var(--on-gold)}
+:root[data-skin^=l-] .tabs button.on,:root[data-skin^=l-] .rolebadge.admin,:root[data-skin^=l-] .rolebadge.supervisor{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-skin^=l-] .prog{border-color:var(--line)}
+:root[data-skin^=l-] .prog i{background:linear-gradient(to left,var(--g2),var(--deep))}
+:root[data-skin^=l-] .ptable th{background:color-mix(in srgb,var(--deep) 9%,#fff)}
+:root[data-skin^=l-] .chip input,:root[data-skin^=l-] .pchk{accent-color:var(--deep)}
+:root[data-skin^=l-] .hm i,:root[data-skin^=l-] .hk i{border-color:color-mix(in srgb,var(--deep) 42%,transparent)}
+:root[data-skin^=l-] .hm .l1,:root[data-skin^=l-] .hk .l1{background:color-mix(in srgb,var(--deep) 30%,#fff)}
+:root[data-skin^=l-] .hm .l2,:root[data-skin^=l-] .hk .l2{background:var(--deep);border-color:var(--deep)}
+:root[data-skin^=l-] .hm .td{outline-color:var(--goldd)}
+:root[data-skin^=l-] .tp,:root[data-skin^=l-] .gn{border-color:var(--line);background:color-mix(in srgb,var(--deep2) 86%,transparent);box-shadow:0 12px 34px color-mix(in srgb,var(--deep) 20%,transparent)}
+:root[data-skin^=l-] .tp button:hover{background:color-mix(in srgb,var(--deep) 8%,transparent)}
+:root[data-skin^=l-] .tp button[aria-pressed=true]{border-color:var(--deep);background:color-mix(in srgb,var(--deep) 11%,transparent)}
+:root[data-skin^=l-] .tp i{border-color:#fff;box-shadow:0 0 0 1px var(--line)}
+:root[data-skin^=l-] .gn a{color:var(--mute)}
+:root[data-skin^=l-] .gn a.on{color:#fff}
+:root[data-skin^=l-] .gn .pill{background:var(--deep)}
+:root[data-skin^=l-] .gn .pill::before{background:var(--deep)}
+:root[data-skin^=l-] .h3d,:root[data-skin^=l-] .install .btn{border-color:var(--line);background:color-mix(in srgb,var(--deep2) 86%,transparent);color:var(--ink)}
+:root[data-skin^=l-] #homeMsg{box-shadow:0 10px 30px color-mix(in srgb,var(--deep) 20%,transparent)}
+:root[data-skin^=l-] .arch svg{filter:drop-shadow(0 18px 26px color-mix(in srgb,var(--deep) 22%,transparent))}
+:root[data-skin^=l-] .counter-ov{color:var(--ink);background:radial-gradient(80% 60% at 50% 45%,color-mix(in srgb,var(--g2) 45%,var(--bg)),var(--bg) 75%)}
+:root[data-skin^=l-] .counter-ov .cbar .btn{background:#fff;border-color:var(--line);color:var(--ink)}
+:root[data-skin^=l-] .counter-ov .cbar .btn.danger{color:var(--bad)}
+:root[data-skin^=l-] .ctap{color:var(--ink)}
+:root[data-skin^=l-] .ctap em{opacity:.85}
+:root[data-skin^=l-] .ctap #cNum{color:var(--deep)}
+:root[data-skin^=l-] .ctap::before{background:conic-gradient(var(--deep) calc(var(--p,0)*360deg),color-mix(in srgb,var(--deep) 16%,transparent) 0)}
+:root[data-skin^=l-] .counter-ov.full #cNum{color:var(--ok)}
+@media(max-width:899px){:root[data-skin^=l-] :is(.hero>div,.sc .card,.sc #homeBoard,.sc .namebar),:root[data-skin^=l-] body.fest [data-view=result] .qwrap{background:color-mix(in srgb,var(--deep2) 92%,transparent);border-color:var(--line)}}
 @media print{body::before,.gn{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -397,17 +468,17 @@ body.fest .arch{display:grid}body.fest .arch .h3d{display:none}
 <body>
 <div class="offline" id="offline" hidden>أنت غير متصل بالإنترنت — يمكنك الاختبار، وتُرسل نتيجتك تلقائياً عند عودة الاتصال.</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs><symbol id="qaws" viewBox="-50 -50 100 100"><g fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path style="fill:var(--gold);stroke:var(--gold3)" d="M-33 42V-9C-33 -28.4 -13.9 -28.4 0 -46C13.9 -28.4 33 -28.4 33 -9V42Z"></path><path style="fill:var(--deep2);stroke:var(--gold3)" d="M-24 42V-0.3C-24 -16.4 -10.1 -16.4 0 -31C10.1 -16.4 24 -16.4 24 -0.3V42Z"></path><path style="stroke:var(--gold);stroke-width:4" d="M-40 45H40"></path><g transform="translate(0 12)"><path style="fill:var(--gold);stroke:var(--gold3)" d="M0 -14L4.1 -9.9L9.9 -9.9L9.9 -4.1L14 0L9.9 4.1L9.9 9.9L4.1 9.9L0 14L-4.1 9.9L-9.9 9.9L-9.9 4.1L-14 0L-9.9 -4.1L-9.9 -9.9L-4.1 -9.9Z"></path></g></g></symbol></defs>
+ <defs><symbol id="qaws" viewBox="-50 -50 100 100"><g fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path style="fill:var(--gold);stroke:var(--gold3)" d="M-33 42V-9C-33 -28.4 -13.9 -28.4 0 -46C13.9 -28.4 33 -28.4 33 -9V42Z"></path><path style="fill:var(--cov2,var(--deep2));stroke:var(--gold3)" d="M-24 42V-0.3C-24 -16.4 -10.1 -16.4 0 -31C10.1 -16.4 24 -16.4 24 -0.3V42Z"></path><path style="stroke:var(--gold);stroke-width:4" d="M-40 45H40"></path><g transform="translate(0 12)"><path style="fill:var(--gold);stroke:var(--gold3)" d="M0 -14L4.1 -9.9L9.9 -9.9L9.9 -4.1L14 0L9.9 4.1L9.9 9.9L4.1 9.9L0 14L-4.1 9.9L-9.9 9.9L-9.9 4.1L-14 0L-9.9 -4.1L-9.9 -9.9L-4.1 -9.9Z"></path></g></g></symbol></defs>
 </svg>
 
 <header>
  <div class="band wrap">
   <div class="top">
-   <div class="brand"><svg class="logo" viewBox="-52 -52 104 104" aria-hidden="true"><defs><linearGradient id="lg-g" x2="1" y2="1"><stop style="stop-color:var(--gold3)"></stop><stop offset=".55" style="stop-color:var(--gold)"></stop><stop offset="1" style="stop-color:var(--gold3)"></stop></linearGradient><linearGradient id="lg-d" x2="0" y2="1"><stop style="stop-color:var(--deep)"></stop><stop offset="1" style="stop-color:var(--deep2)"></stop></linearGradient></defs><path d="M-39 46V-9.7C-39 -30.8 -16.4 -30.8 0 -50C16.4 -30.8 39 -30.8 39 -9.7V46Z" fill="url(#lg-d)" stroke="url(#lg-g)" stroke-width="5" stroke-linejoin="round"></path><path d="M-46 47H46" stroke="url(#lg-g)" stroke-width="6" stroke-linecap="round"></path><g transform="translate(0 5) scale(0.8)" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 14L17 40M24 14L-17 40" fill="none" stroke="url(#lg-g)" stroke-width="6.5"></path><path d="M-26 41H-11M11 41H26" fill="none" style="stroke:var(--gold)" stroke-width="5"></path><path d="M0 -8C-9 -17 -24 -17 -35 -13V14C-24 10 -9 10 0 19C9 10 24 10 35 14V-13C24 -17 9 -17 0 -8Z" style="fill:var(--star-ink);stroke:var(--gold)" stroke-width="3.6"></path><path d="M0 -7V18" fill="none" style="stroke:var(--gold)" stroke-width="3.4"></path><path d="M-28 -6C-21 -8 -13 -7 -7 -2M28 -6C21 -8 13 -7 7 -2M-28 1.500C-21 -.5 -13 .5 -7 5.500M28 1.500C21 -.5 13 .5 7 5.500" fill="none" style="stroke:var(--deep)" stroke-opacity=".6" stroke-width="2.6"></path></g></svg><span><b>مراجعة التفسير</b><small>فهم وحفظ ومراجعة</small></span></div>
+   <div class="brand"><svg class="logo" viewBox="-52 -52 104 104" aria-hidden="true"><defs><linearGradient id="lg-g" x2="1" y2="1"><stop style="stop-color:var(--gold3)"></stop><stop offset=".55" style="stop-color:var(--gold)"></stop><stop offset="1" style="stop-color:var(--gold3)"></stop></linearGradient><linearGradient id="lg-d" x2="0" y2="1"><stop style="stop-color:var(--deep)"></stop><stop offset="1" style="stop-color:var(--cov2,var(--deep2))"></stop></linearGradient></defs><path d="M-39 46V-9.7C-39 -30.8 -16.4 -30.8 0 -50C16.4 -30.8 39 -30.8 39 -9.7V46Z" fill="url(#lg-d)" stroke="url(#lg-g)" stroke-width="5" stroke-linejoin="round"></path><path d="M-46 47H46" stroke="url(#lg-g)" stroke-width="6" stroke-linecap="round"></path><g transform="translate(0 5) scale(0.8)" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 14L17 40M24 14L-17 40" fill="none" stroke="url(#lg-g)" stroke-width="6.5"></path><path d="M-26 41H-11M11 41H26" fill="none" style="stroke:var(--gold)" stroke-width="5"></path><path d="M0 -8C-9 -17 -24 -17 -35 -13V14C-24 10 -9 10 0 19C9 10 24 10 35 14V-13C24 -17 9 -17 0 -8Z" style="fill:var(--star-ink);stroke:var(--gold)" stroke-width="3.6"></path><path d="M0 -7V18" fill="none" style="stroke:var(--gold)" stroke-width="3.4"></path><path d="M-28 -6C-21 -8 -13 -7 -7 -2M28 -6C21 -8 13 -7 7 -2M-28 1.500C-21 -.5 -13 .5 -7 5.500M28 1.500C21 -.5 13 .5 7 5.500" fill="none" style="stroke:var(--deep)" stroke-opacity=".6" stroke-width="2.6"></path></g></svg><span><b>مراجعة التفسير</b><small>فهم وحفظ ومراجعة</small></span></div>
    <div class="tools">
     <button type="button" class="ib" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="تغيير ألوان الموقع" title="تغيير الألوان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a9.500 9.500 0 1 0 0 19c1.700 0 2.300-1.200 1.900-2.400-.5-1.500.4-2.900 2-2.900h2.100c2 0 3.500-1.500 3.500-3.700C21.500 6.700 17.200 2.500 12 2.500z" fill="none" stroke="currentColor" stroke-width="1.700"/><g fill="var(--gold3)"><circle cx="7.300" cy="12.300" r="1.600"/><circle cx="9.300" cy="7.700" r="1.600"/><circle cx="14.300" cy="6.900" r="1.600"/><circle cx="17.800" cy="10.500" r="1.600"/></g></svg></button>
     <a class="ib tx" href="#account" id="topAccount">حسابي</a>
-    <div class="tp" id="themePop" hidden><h2>ألوان الموقع</h2><div role="group" aria-label="ألوان الموقع"><button type="button" data-skin="petrol"><i style="--a:#0d4560;--b:#d9b25a"></i>بترولي وذهبي</button><button type="button" data-skin="turq"><i style="--a:#0a5559;--b:#d98f5c"></i>فيروزي ونحاسي</button><button type="button" data-skin="sama"><i style="--a:#2f86bd;--b:#ffffff"></i>سماوي وأبيض</button><button type="button" data-skin="oud"><i style="--a:#4d2d1a;--b:#d9b25a"></i>عودي وذهبي</button><button type="button" data-skin="coal"><i style="--a:#2b313b;--b:#62c9bd"></i>فحمي وفيروزي</button><button type="button" data-skin="green"><i style="--a:#0f3d3e;--b:#d9b25a"></i>أخضر وذهبي</button></div></div>
+    <div class="tp" id="themePop" hidden><h2>ألوان الموقع</h2><h3 id="tpL">فاتحة هادئة</h3><div role="group" aria-labelledby="tpL"><button type="button" data-skin="l-pearl"><i style="--a:#2f6a80;--b:#f4f4f0"></i>لؤلؤي وبترولي</button><button type="button" data-skin="l-sand"><i style="--a:#66764a;--b:#f6f0e4"></i>رملي وزيتوني</button><button type="button" data-skin="l-sky"><i style="--a:#3f789c;--b:#ecf3f8"></i>سماوي هادئ</button><button type="button" data-skin="l-mint"><i style="--a:#3f7a68;--b:#edf4ef"></i>نعناعي وذهبي</button><button type="button" data-skin="l-clay"><i style="--a:#92604a;--b:#f7efe8"></i>طيني دافئ</button><button type="button" data-skin="l-silver"><i style="--a:#566c84;--b:#f0f2f5"></i>فضي مزرق</button></div><h3 id="tpD">داكنة</h3><div role="group" aria-labelledby="tpD"><button type="button" data-skin="petrol"><i style="--a:#0d4560;--b:#d9b25a"></i>بترولي وذهبي</button><button type="button" data-skin="turq"><i style="--a:#0a5559;--b:#d98f5c"></i>فيروزي ونحاسي</button><button type="button" data-skin="sama"><i style="--a:#2f86bd;--b:#ffffff"></i>سماوي وأبيض</button><button type="button" data-skin="oud"><i style="--a:#4d2d1a;--b:#d9b25a"></i>عودي وذهبي</button><button type="button" data-skin="coal"><i style="--a:#2b313b;--b:#62c9bd"></i>فحمي وفيروزي</button><button type="button" data-skin="green"><i style="--a:#0f3d3e;--b:#d9b25a"></i>أخضر وذهبي</button></div></div>
    </div>
   </div>
   <div class="hero" id="hero" data-shot="full">
@@ -592,7 +663,7 @@ body.fest .arch{display:grid}body.fest .arch .h3d{display:none}
 <linearGradient id="ksv1" x2="0" y2="1"><stop style="stop-color:var(--goldl)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient>
 <linearGradient id="ksv2" x2="0" y2="1"><stop style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--deep)"/></linearGradient>
 <linearGradient id="ksc" x2="1"><stop style="stop-color:var(--goldd)"/><stop offset=".3" style="stop-color:var(--goldl)"/><stop offset=".62" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--goldd)"/></linearGradient>
-<linearGradient id="ksm" x2="1"><stop style="stop-color:var(--deep2)"/><stop offset=".32" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--deep2)"/></linearGradient>
+<linearGradient id="ksm" x2="1"><stop style="stop-color:var(--cov2,var(--deep2))"/><stop offset=".32" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--cov2,var(--deep2))"/></linearGradient>
 <radialGradient id="ksn" gradientUnits="userSpaceOnUse" cx="240" cy="400" r="250"><stop style="stop-color:var(--gold)" stop-opacity=".62"/><stop offset=".4" style="stop-color:var(--gold)" stop-opacity=".2"/><stop offset="1" style="stop-color:var(--gold)" stop-opacity="0"/></radialGradient>
 <radialGradient id="ksl"><stop stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".25" style="stop-color:var(--goldl)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--gold)" stop-opacity="0"/></radialGradient>
 <linearGradient id="ksr" x2="0" y2="1"><stop style="stop-color:var(--goldl)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--goldl)" stop-opacity="0"/></linearGradient>
@@ -617,9 +688,9 @@ function qnavSync(){document.querySelectorAll('.qnav [data-need]').forEach(funct
 new MutationObserver(qnavSync).observe(document.getElementById('adminBody'),{subtree:true,attributes:true,attributeFilter:['hidden']});qnavSync();
 </script>
 <script>
-(function(){var M={petrol:"#0d4560",turq:"#0a5559",sama:"#1b5d8c",oud:"#4d2d1a",coal:"#2b313b",green:"#0f3d3e"},b=document.getElementById("themeBtn"),p=document.getElementById("themePop"),bs=p.querySelectorAll("button");
-function apply(k){if(!M[k])k="petrol";var r=document.documentElement;if(k==="petrol")delete r.dataset.skin;else r.dataset.skin=k;
-try{localStorage.setItem("tq-skin",k)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[k];
+(function(){var M={"l-pearl":"#f4f4f0","l-sand":"#f6f0e4","l-sky":"#ecf3f8","l-mint":"#edf4ef","l-clay":"#f7efe8","l-silver":"#f0f2f5",petrol:"#0d4560",turq:"#0a5559",sama:"#1b5d8c",oud:"#4d2d1a",coal:"#2b313b",green:"#0f3d3e"},b=document.getElementById("themeBtn"),p=document.getElementById("themePop"),bs=p.querySelectorAll("button");
+function apply(k){if(!M[k])k="l-pearl";var r=document.documentElement;if(k==="petrol")delete r.dataset.skin;else r.dataset.skin=k;
+try{localStorage.setItem("tq-skin2",k)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[k];
 bs.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.skin===k)})}
 function open(v){p.hidden=!v;b.setAttribute("aria-expanded",v)}
 b.onclick=function(){open(p.hidden)};bs.forEach(function(x){x.onclick=function(){apply(x.dataset.skin)}});
@@ -628,13 +699,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){
 apply(document.documentElement.dataset.skin||"petrol");})();
 </script>
 
-<script src="config.js?v=20"></script>
+<script src="config.js?v=21"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=20"></script>
-<script src="plan.js?v=20"></script>
-<script src="account.js?v=20"></script>
-<script src="home.js?v=20"></script>
+<script src="app.js?v=21"></script>
+<script src="plan.js?v=21"></script>
+<script src="account.js?v=21"></script>
+<script src="home.js?v=21"></script>
 <script>/* المشهد الثلاثي الأبعاد: يُحمَّل بعد اكتمال الصفحة، ولا يُحمَّل عند توفير البيانات */
-addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=20').catch(function(){})},300)});</script>
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=21').catch(function(){})},300)});</script>
 </body>
 </html>

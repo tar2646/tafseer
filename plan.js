@@ -176,7 +176,7 @@ function heatHTML(rows, log){
     return `<i class="${!has ? 'off' : e.done ? 'l2' : part ? 'l1' : ''}${i === 29 ? ' td' : ''}" title="${DAYS[d.getDay()]} ${fGreg.format(d)}: ${txt}"></i>`;
   }).join('');
   return `<div class="panel" style="margin-top:18px"><h2>الالتزام في آخر 30 يوماً</h2><div class="hm" role="img" aria-label="أنجزت ${done} من ${due} ورداً في آخر 30 يوماً">${cells}</div>
-   <p class="note hk"><span><i style="background:var(--gold)"></i>مكتمل</span><span><i class="l1" style="background:color-mix(in srgb,var(--gold) 38%,transparent)"></i>بعض الورد</span><span><i></i>لم يُنجز</span><span><i style="border-style:dashed;opacity:.5"></i>لا ورد</span></p></div>`;
+   <p class="note hk"><span><i class="l2"></i>مكتمل</span><span><i class="l1"></i>بعض الورد</span><span><i></i>لم يُنجز</span><span><i style="border-style:dashed;opacity:.5"></i>لا ورد</span></p></div>`;
 }
 function planHTML(plan){
   const c = plan.cfg, s = schedule(c), rows = s.rows, log = plan.log || {};
@@ -381,7 +381,7 @@ function printMany(list, first){
   const w = window.open('', '_blank'); if (!w) { alert('منع المتصفح فتح صفحة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.'); return }
   // ألوان المظهر الحالي والشعار نفسه (مضمَّن، فلا يحتاج تحميلاً)
   const cs = getComputedStyle(document.documentElement), v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
-  const vars = `--deep:${v('--deep', '#0f3d3e')};--deep2:${v('--deep2', '#0b2e2f')};--gold:${v('--goldd', '#a97b2a')};--gold3:${v('--gold3', '#e9d08a')};--star-ink:${v('--star-ink', '#f3e6bd')}`;
+  const vars = `--deep:${v('--deep', '#0f3d3e')};--deep2:${v('--cov2', v('--deep2', '#0b2e2f'))};--gold:${v('--goldd', '#a97b2a')};--gold3:${v('--gold3', '#e9d08a')};--star-ink:${v('--star-ink', '#f3e6bd')}`;
   const logoEl = document.querySelector('.brand svg'), logo = logoEl ? logoEl.outerHTML.replace(/class="[^"]*"/, 'class="lg"') : '';
   const has = k => D.some(m => m.p[k]), many = D.length > 1;
   const tOpts = [['hifz', 'خطة الحفظ'], ['review', 'خطة المراجعة']].filter(([k]) => has(k));

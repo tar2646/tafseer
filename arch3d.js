@@ -165,7 +165,7 @@ async function start() {
     const c = k => new T.Color(css(k)), g = c('--gold').lerp(c('--gold3'), .25);
     M.gold.color.copy(g); M.wood.color.copy(c('--gold').lerp(c('--goldd'), .45)); M.enamel.color.copy(c('--g2').lerp(c('--deep'), .62)); M.step.color.copy(c('--deep').lerp(c('--g2'), .2)); M.inner.color.copy(c('--deep')); M.leather.color.copy(c('--deep')); M.ribbon.color.copy(c('--gold'));
     M.glass.color.copy(c('--gold')); M.glass.emissive.copy(c('--gold')); M.glow.color.copy(c('--gold3')); M.beam.color.copy(c('--gold3')); M.conf.color.copy(c('--gold3')); M.mote.color.copy(c('--gold3')); pt.color.copy(c('--gold3'));
-    if (M.cover.map) M.cover.map.dispose(); M.cover.map = tex(coverCanvas(css('--deep'), css('--deep2'), css('--gold')), an); M.cover.emissiveMap = M.cover.map; M.cover.needsUpdate = true; wake();
+    if (M.cover.map) M.cover.map.dispose(); M.cover.map = tex(coverCanvas(css('--deep'), css('--cov2') || css('--deep2'), css('--gold')), an); M.cover.emissiveMap = M.cover.map; M.cover.needsUpdate = true; wake();
   }
 
   /* ---------- الحركة ---------- */
@@ -196,9 +196,10 @@ async function start() {
   // القنديل مقياس وِرد اليوم: خافت قبل البدء، وكامل عند الإتمام
   const setLamp = v => { lightTo = v == null ? 1 : .3 + 1.45 * v; if (calm) light = lightTo; wake() };
   document.addEventListener('tq:lamp', e => setLamp(e.detail));
-  // إضاءة المشهد بحسب ساعة الزائر
+  // إضاءة المشهد بحسب ساعة الزائر؛ والمظهر الفاتح نهار دائماً
+  const bright = () => (document.documentElement.dataset.skin || '').startsWith('l-');
   function daylight(h = new Date().getHours() + new Date().getMinutes() / 60) {
-    const night = h >= 19 || h < 5, gold = !night && (h < 7 || h >= 16.5);
+    const night = !bright() && (h >= 19 || h < 5), gold = !night && !bright() && (h < 7 || h >= 16.5);
     const [kc, ki, bc, bi, hi, ex, sk] = night ? ['#c9d6ff', 1.05, '#8fa8e8', 1.2, .4, 1, 1.45] : gold ? ['#ffd29a', 1.95, '#ffb877', 1.9, .5, 1.06, 1.05] : ['#fff6e4', 2.15, '#fff0d4', 1.8, .7, 1.12, .8];
     key.color.set(kc); key.intensity = ki; back.color.set(bc); back.intensity = bi; hemi.intensity = hi; renderer.toneMappingExposure = ex; sky = sk; wake();
   }
@@ -271,7 +272,7 @@ async function start() {
   setTimeout(hide, 9000);
   new IntersectionObserver(s => { seen = s[0].isIntersecting; if (seen) { q0 = null; turns = prev = 0; gx = gy = 0; wake() } }).observe(box);
   document.addEventListener('visibilitychange', wake); new ResizeObserver(size).observe(cv);
-  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
+  new MutationObserver(() => { paint(); daylight() }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); seen = false; marks = []; box.classList.remove('on3'); cv.remove(); hint.remove() });
   box.dataset.ready = '1'; window.TQArch = { view: (a, b) => { ty = a; if (b != null) tp = b; idleAt = performance.now() + 1e7; yaw = ty; pitch = tp - .14; mx = my = 0; wake() }, hour: h => daylight(h), get page() { return shown }, get flip() { return flip && { k: flip.k, fwd: flip.fwd } }, at: k => { if (flip) { flip.k = k; bendLeaf(swing(k), flip.fwd); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam) } }, get light() { return light }, get shot() { return { ...now_ } }, get fps() { return slow ? Math.round(1000 / slow) : 0 } };
 }
