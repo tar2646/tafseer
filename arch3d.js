@@ -146,15 +146,17 @@ async function start() {
   const std = o => new T.MeshStandardMaterial(o), soft = document.createElement('canvas'); soft.width = soft.height = 128; { const g = soft.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,.95)'); r.addColorStop(.25, 'rgba(255,255,255,.4)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128) }
   const beam = document.createElement('canvas'); beam.width = 256; beam.height = 64; { const g = beam.getContext('2d'); for (let i = 0; i < 12; i++) { const x = i * 21.33; const l = g.createLinearGradient(x, 0, x + 21.33, 0); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(.5, 'rgba(255,255,255,.95)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(x, 0, 21.33, 64) } g.globalCompositeOperation = 'destination-in'; const v = g.createLinearGradient(0, 0, 0, 64); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v; g.fillRect(0, 0, 256, 64) }
   const edge = tex(edgeCanvas(), 2); edge.wrapS = T.RepeatWrapping; const addt = { transparent: true, depthWrite: false, blending: T.AdditiveBlending };
+  // الورق غير لامع حتى يبقى الحبر أسود واضحاً
+  const PAPER = new T.Color(1.32, 1.27, 1.18);
   const pageTex = async n => { const i = new Image(); i.src = `./pages/${String(n).padStart(3, '0')}.webp?v=22`; await i.decode(); const t = new T.Texture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = an; t.needsUpdate = true; renderer.initTexture(t); return t };
   const [first, second] = await Promise.all([pageTex(1), pageTex(2)]);
-  const page = map => std({ map, color: '#e6decb', roughness: .95, envMapIntensity: .3, side: T.DoubleSide });
+  const page = map => new T.MeshLambertMaterial({ map, color: PAPER, side: T.DoubleSide });
   const M = {
     gold: std({ metalness: .82, roughness: .33 }), enamel: std({ metalness: .25, roughness: .38, envMapIntensity: .75 }), step: std({ metalness: .05, roughness: .8, envMapIntensity: .35 }), inner: std({ metalness: .2, roughness: .6, side: T.DoubleSide }), wood: std({ metalness: .6, roughness: .42 }),
     glass: std({ metalness: .45, roughness: .3, transparent: true, opacity: .62, side: T.DoubleSide, emissiveIntensity: .42 }), flame: new T.MeshBasicMaterial({ color: '#ffe9b0' }),
     leather: std({ roughness: .62 }), cover: std({ roughness: .55, metalness: .1, emissive: '#ffffff', emissiveIntensity: .8 }), edge: std({ map: edge, roughness: .95, envMapIntensity: .5, side: T.DoubleSide }), ribbon: std({ roughness: .55, side: T.DoubleSide }),
     pageR: page(first), pageL: page(second),
-    leafA: std({ color: '#e6decb', roughness: .95, envMapIntensity: .3, side: T.BackSide }), leafB: std({ color: '#e6decb', roughness: .95, envMapIntensity: .3, side: T.FrontSide, shadowSide: T.DoubleSide }), conf: new T.PointsMaterial({ map: tex(starDot(), 1), size: .17, ...addt }),
+    leafA: new T.MeshLambertMaterial({ color: PAPER, side: T.BackSide }), leafB: new T.MeshLambertMaterial({ color: PAPER, side: T.FrontSide, shadowSide: T.DoubleSide }), conf: new T.PointsMaterial({ map: tex(starDot(), 1), size: .17, ...addt }),
     glow: new T.SpriteMaterial({ map: tex(soft, 1), opacity: .55, ...addt }), beam: new T.MeshBasicMaterial({ map: tex(beam, 1), opacity: .13, side: T.DoubleSide, ...addt }), mote: new T.PointsMaterial({ map: tex(soft, 1), size: .06, opacity: .85, ...addt })
   };
   const { root, lamp, motes, sun, leafA, leafB, bendLeaf, swing, conf } = build(M, an); scene.add(root);
