@@ -451,7 +451,7 @@ body.fest .arch{display:grid}body.fest .arch .h3d{display:none}
 :root[data-skin^=l-] .gn .pill::before{background:var(--deep)}
 :root[data-skin^=l-] .h3d,:root[data-skin^=l-] .install .btn{border-color:var(--line);background:color-mix(in srgb,var(--deep2) 86%,transparent);color:var(--ink)}
 :root[data-skin^=l-] #homeMsg{box-shadow:0 10px 30px color-mix(in srgb,var(--deep) 20%,transparent)}
-:root[data-skin^=l-] .arch svg{filter:drop-shadow(0 18px 26px color-mix(in srgb,var(--deep) 22%,transparent))}
+:root[data-skin^=l-] .arch svg{--goldl:var(--gold3);--gold2:var(--gold3);filter:drop-shadow(0 18px 26px color-mix(in srgb,var(--deep) 22%,transparent))}
 :root[data-skin^=l-] .counter-ov{color:var(--ink);background:radial-gradient(80% 60% at 50% 45%,color-mix(in srgb,var(--g2) 45%,var(--bg)),var(--bg) 75%)}
 :root[data-skin^=l-] .counter-ov .cbar .btn{background:#fff;border-color:var(--line);color:var(--ink)}
 :root[data-skin^=l-] .counter-ov .cbar .btn.danger{color:var(--bad)}
@@ -699,13 +699,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){
 apply(document.documentElement.dataset.skin||"petrol");})();
 </script>
 
-<script src="config.js?v=21"></script>
+<script src="config.js?v=22"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=21"></script>
-<script src="plan.js?v=21"></script>
-<script src="account.js?v=21"></script>
-<script src="home.js?v=21"></script>
+<script src="app.js?v=22"></script>
+<script src="plan.js?v=22"></script>
+<script src="account.js?v=22"></script>
+<script src="home.js?v=22"></script>
 <script>/* المشهد الثلاثي الأبعاد: يُحمَّل بعد اكتمال الصفحة، ولا يُحمَّل عند توفير البيانات */
-addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=21').catch(function(){})},300)});</script>
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){import('./arch3d.js?v=22').catch(function(){})},300)});</script>
 </body>
 </html>
